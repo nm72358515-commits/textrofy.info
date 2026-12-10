@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Textrofy — 3D Multi-Language Typing Academy & Smart Text Studio</title>
+  <meta name="description" content="Master touch typing in English, Hindi, Math, Shortcuts & World Languages on mobile or PC with live WPM, finger guide, 3D certificates, and Textrofy Smart Text Studio." />
+  <meta name="keywords" content="Textrofy, typing practice online, hindi typing test, english touch typing, keyboard shortcuts trainer, typing certificate, text cleaner, diff checker" />
+  <meta name="author" content="Jeetu Maurya" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://textrofy.info/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google AdSense अप्रूवल मिलने के बाद Auto Ads का <script> कोड यहाँ पेस्ट करें -->
+
+  <style>
+    :root {
+      --bg: #f3f6ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --solid: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --brand: #4f46e5;
+      --brand-2: #6366f1;
+      --brand-deep: #3730a3;
+      --sky: #0ea5e9;
+      --green: #10b981;
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow-3d: 0 20px 44px -14px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(79, 70, 229, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #f8faff 0%, #eaf0ff 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    #bg-3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 200; pointer-events: none; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .nav-wrap {
+      max-width: 1200px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-weight: 800; font-size: 1.18rem; letter-spacing: -0.3px;
+    }
+    .logo-3d {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), var(--sky));
+      color: #fff; display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      transform: perspective(300px) rotateY(-12deg) rotateX(6deg);
+      transition: transform 0.25s ease;
+    }
+    .brand:hover .logo-3d { transform: perspective(300px) rotateY(12deg) rotateX(-6deg) scale(1.06); }
+    .brand span { color: var(--brand); }
+
+    .mode-switch {
+      display: inline-flex; padding: 4px; border-radius: 14px;
+      background: #e8edff; border: 1px solid #c7d2fe;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06); gap: 4px;
+    }
+    .switch-btn {
+      border: none; background: transparent; padding: 8px 13px; border-radius: 10px;
+      font-family: inherit; font-weight: 700; font-size: 0.82rem; color: var(--muted);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+    }
+    .switch-btn.active {
+      background: #ffffff; color: var(--brand);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.16), 0 2px 0 #cbd5e1;
+      transform: translateY(-1px);
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.86rem; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--brand); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 18px 14px 56px; }
+
+    /* 3D Elevated Cards & Tactile Buttons */
+    .card-3d {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      box-shadow: var(--shadow-3d);
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-3d {
+      border: 1px solid #cbd5e1; background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      padding: 9px 14px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
+    .btn-3d.primary {
+      background: linear-gradient(180deg, #6366f1, #4f46e5); color: #fff; border-color: #4338ca;
+      box-shadow: 0 4px 0 var(--brand-deep), 0 10px 20px rgba(79, 70, 229, 0.28);
+    }
+    .btn-3d.primary:active { box-shadow: 0 1px 0 var(--brand-deep); }
+    .btn-3d.sky {
+      background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; border-color: #0369a1;
+      box-shadow: 0 4px 0 #075985, 0 10px 18px rgba(14, 165, 233, 0.25);
+    }
+    .btn-3d.emerald {
+      background: linear-gradient(180deg, #34d399, #059669); color: #fff; border-color: #047857;
+      box-shadow: 0 4px 0 #065f46, 0 10px 18px rgba(16, 185, 129, 0.24);
+    }
+
+    /* Learner Profile & Mini Dashboard Strip */
+    .profile-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff, #eef2ff);
+      border: 1px solid #c7d2fe; margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.07);
+    }
+    .profile-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .ctrl {
+      padding: 9px 12px; border-radius: 11px; border: 1px solid #cbd5e1; background: #fff;
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink); outline: none;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+    }
+    .ctrl:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .badge-3d {
+      padding: 6px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 800; color: var(--brand);
+      box-shadow: 0 3px 0 #e2e8f0; display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    /* Language & Level Toolbar */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-3d {
+      padding: 8px 13px; border-radius: 11px; border: 1px solid #cbd5e1; background: #f8fafc;
+      color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 3px 0 #cbd5e1; transition: 0.15s;
+    }
+    .pill-3d.active {
+      background: linear-gradient(180deg, #6366f1, #4f46e5); color: #fff; border-color: #4338ca;
+      box-shadow: 0 3px 0 var(--brand-deep), 0 6px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Live Stats 3D Cubes */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .stat-3d {
+      background: linear-gradient(180deg, #ffffff, #f8fafc); border: 1px solid var(--border);
+      border-radius: 16px; padding: 11px 10px; text-align: center;
+      box-shadow: 0 5px 0 #e2e8f0, 0 10px 20px rgba(15, 23, 42, 0.04);
+    }
+    .stat-3d b { display: block; font-size: 1.3rem; font-weight: 800; color: var(--brand); line-height: 1.2; }
+    .stat-3d span { font-size: 0.72rem; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    /* Typing Viewport */
+    .viewport-3d {
+      position: relative; height: 190px; overflow: hidden;
+      background: #ffffff; border: 2px solid #c7d2fe; border-radius: 20px;
+      padding: 18px 20px; cursor: text; margin-bottom: 10px;
+      box-shadow: inset 0 4px 12px rgba(79, 70, 229, 0.06), 0 6px 0 #e0e7ff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .viewport-3d.focused {
+      border-color: var(--brand);
+      box-shadow: inset 0 4px 12px rgba(79, 70, 229, 0.08), 0 0 0 4px rgba(79, 70, 229, 0.14);
+    }
+    #typing-stream {
+      font-size: clamp(1.12rem, 2.4vw, 1.38rem); line-height: 1.88; font-weight: 600;
+      color: #94a3b8; user-select: none; word-wrap: break-word;
+    }
+    .word-unit { display: inline-block; margin-right: 0.34em; }
+    .ch { position: relative; border-radius: 4px; transition: color 0.08s; }
+    .ch.ok { color: #059669; }
+    .ch.err { color: #dc2626; background: #fee2e2; text-decoration: underline; }
+    .ch.cur { background: #e0e7ff; color: var(--ink); }
+    .ch.cur::before {
+      content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 2.5px;
+      background: var(--brand); animation: caret 0.85s infinite;
+    }
+    @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+    #typing-input { position: absolute; opacity: 0; pointer-events: none; width: 10px; height: 10px; top: 10px; left: 10px; }
+
+    /* Shortcut Challenge Box */
+    .shortcut-stage {
+      display: none; text-align: center; padding: 28px 16px;
+      background: linear-gradient(135deg, #ffffff, #eef2ff);
+      border: 2px solid #c7d2fe; border-radius: 20px; margin-bottom: 10px;
+      box-shadow: 0 6px 0 #e0e7ff;
+    }
+    .shortcut-stage.show { display: block; }
+    .combo-3d {
+      display: inline-block; padding: 12px 26px; border-radius: 16px; margin: 12px 0;
+      background: linear-gradient(180deg, #ffffff, #eef2ff); color: var(--brand);
+      font-size: 1.55rem; font-weight: 800; border: 2px solid #a5b4fc;
+      box-shadow: 0 5px 0 #a5b4fc, 0 12px 24px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Finger Guide & 3D Keyboard */
+    .finger-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted);
+    }
+    .finger-chip {
+      padding: 4px 10px; border-radius: 8px; background: #eef2ff; color: var(--brand); border: 1px solid #c7d2fe;
+    }
+    .kbd-3d {
+      background: linear-gradient(180deg, #e2e8f0, #cbd5e1); border: 1px solid #94a3b8;
+      border-radius: 18px; padding: 10px 6px; user-select: none;
+      box-shadow: 0 6px 0 #94a3b8, inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .kbd-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 5px; }
+    .kbd-row:last-child { margin-bottom: 0; }
+    .key-3d {
+      min-width: 28px; height: 37px; padding: 0 6px; border-radius: 9px;
+      background: linear-gradient(180deg, #ffffff, #f1f5f9); border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 0 #94a3b8, 0 4px 6px rgba(15, 23, 42, 0.08);
+      display: grid; place-items: center; font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      color: var(--ink); cursor: pointer; transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .key-3d.wide { min-width: 56px; }
+    .key-3d.space { min-width: 148px; }
+    .key-3d.next {
+      background: linear-gradient(180deg, #818cf8, #4f46e5); color: #fff; border-color: #3730a3;
+      box-shadow: 0 3px 0 #312e81, 0 0 14px rgba(79, 70, 229, 0.45);
+      animation: keyPulse 1s infinite alternate;
+    }
+    @keyframes keyPulse { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+    .key-3d.mod-on { background: #0ea5e9; color: #fff; border-color: #0369a1; box-shadow: 0 3px 0 #075985; }
+    .key-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 #94a3b8; }
+
+    /* Text Studio */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* Rich Editorial Content for SEO & AdSense */
+    .article-card h2 { font-size: 1.32rem; font-weight: 800; margin-bottom: 10px; color: var(--ink); }
+    .article-card h3 { font-size: 1.05rem; font-weight: 700; margin: 16px 0 6px; color: var(--brand-deep); }
+    .article-card p, .article-card li { font-size: 0.94rem; color: var(--muted); margin-bottom: 8px; }
+    .article-card ul { padding-left: 20px; }
+
+    footer {
+      max-width: 1200px; margin: 0 auto; padding: 20px 16px 38px;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--light);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { text-decoration: none; color: var(--muted); font-weight: 700; }
+    .footer-links a:hover { color: var(--brand); }
+
+    /* 3D Animated Certificate Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px); display: none; place-items: center; padding: 14px;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-3d {
+      background: #fff; border-radius: 26px; max-width: 580px; width: 100%; padding: 22px;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32); text-align: center;
+      animation: popModal 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+      max-height: 92vh; overflow-y: auto;
+    }
+    @keyframes popModal { from { opacity: 0; transform: scale(0.88) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .cert-3d-stage { perspective: 1000px; margin: 14px 0; }
+    .cert-preview-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+      border: 4px solid var(--brand); border-radius: 18px; padding: 18px 14px;
+      position: relative; transform-style: preserve-3d;
+      box-shadow: 0 20px 40px rgba(79, 70, 229, 0.22), inset 0 0 0 2px #fde68a;
+      animation: certFloat 4s ease-in-out infinite;
+    }
+    @keyframes certFloat {
+      0%, 100% { transform: rotateY(-3deg) rotateX(2deg); }
+      50% { transform: rotateY(3deg) rotateX(-2deg); }
+    }
+    .gold-seal {
+      width: 50px; height: 50px; border-radius: 50%; margin: 6px auto 0;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b, #b45309);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.72rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.5);
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 250;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .key-3d { min-width: 22px; height: 33px; font-size: 0.7rem; padding: 0 4px; }
+      .key-3d.space { min-width: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-3d"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="logo-3d">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        </div>
+        <div>Text<span>rofy</span></div>
+      </a>
+
+      <div class="mode-switch">
+        <button class="switch-btn active" id="tab-typing" onclick="switchWorkspace('typing')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          Typing Academy
+        </button>
+        <button class="switch-btn" id="tab-studio" onclick="switchWorkspace('studio')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+          Text Studio
+        </button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="typing-guide.html">Typing Guide</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- WORKSPACE 1: TYPING ACADEMY -->
+    <section id="ws-typing">
+      <!-- Learner Profile Bar -->
+      <div class="profile-bar">
+        <div class="profile-inputs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="learner-name" class="ctrl" placeholder="Your Full Name (for Certificate)" oninput="saveProfile()" style="min-width:190px; flex:1;" />
+          <input type="text" id="learner-goal" class="ctrl" placeholder="Goal / Batch (e.g. SSC, Office, Coding)" oninput="saveProfile()" style="min-width:170px; flex:1;" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="badge-3d">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3 7h7l-5.5 4.5 2 7-6.5-4.5-6.5 4.5 2-7L2 9h7z"/></svg>
+            Best: <b id="best-wpm-badge">0</b> WPM
+          </span>
+          <span class="badge-3d">Completed: <b id="sessions-badge">0</b></span>
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <div class="toolbar">
+          <div class="pill-row" id="lang-pills">
+            <button class="pill-3d active" onclick="setLang('english', this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+              English
+            </button>
+            <button class="pill-3d" onclick="setLang('hindi', this)">हिंदी (Hindi)</button>
+            <button class="pill-3d" onclick="setLang('math', this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+              Math & Symbols
+            </button>
+            <button class="pill-3d" onclick="setLang('shortcuts', this)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              Shortcuts
+            </button>
+            <button class="pill-3d" onclick="setLang('world', this)">All Languages</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select class="ctrl" id="level-select" onchange="loadLesson()">
+              <option value="easy">Easy (Beginner)</option>
+              <option value="medium">Medium (Sentences)</option>
+              <option value="hard">Hard (Pro Paragraph)</option>
+            </select>
+            <select class="ctrl" id="time-select" onchange="loadLesson()">
+              <option value="0">Lesson Mode</option>
+              <option value="60">1 Min Test</option>
+              <option value="180">3 Min Test</option>
+              <option value="300">5 Min Test</option>
+            </select>
+            <button class="btn-3d" id="sfx-btn" onclick="toggleSfx()">🔊 Sound</button>
+            <button class="btn-3d primary" onclick="loadLesson()">↻ Reset</button>
+          </div>
+        </div>
+
+        <!-- World / Custom Language Selector -->
+        <div id="world-bar" style="display:none; margin-bottom:12px; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select class="ctrl" id="world-lang" onchange="loadLesson()">
+            <option value="marathi">Marathi (मराठी)</option>
+            <option value="bengali">Bengali (বাংলা)</option>
+            <option value="tamil">Tamil (தமிழ்)</option>
+            <option value="gujarati">Gujarati (ગુજરાતી)</option>
+            <option value="punjabi">Punjabi (ਪੰਜਾਬੀ)</option>
+            <option value="spanish">Spanish (Español)</option>
+            <option value="french">French (Français)</option>
+            <option value="german">German (Deutsch)</option>
+            <option value="custom">Paste Any Custom Text</option>
+          </select>
+          <input type="text" class="ctrl" id="custom-text-in" placeholder="Paste text in any language..." style="flex:1; min-width:200px; display:none;" />
+          <button class="btn-3d primary" id="apply-custom-btn" style="display:none;" onclick="applyCustomText()">Apply Text</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-3d"><b id="st-wpm">0</b><span>Net WPM</span></div>
+          <div class="stat-3d"><b id="st-acc">100%</b><span>Accuracy</span></div>
+          <div class="stat-3d"><b id="st-err">0</b><span>Mistakes</span></div>
+          <div class="stat-3d"><b id="st-time">00:00</b><span>Timer</span></div>
+        </div>
+
+        <div class="viewport-3d" id="typing-viewport" onclick="focusTyping()">
+          <textarea id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div id="typing-stream"></div>
+        </div>
+
+        <div class="shortcut-stage" id="shortcut-box">
+          <div style="font-size:0.88rem; color:var(--muted); font-weight:700;" id="sc-task">Task: Copy Selected Text</div>
+          <div class="combo-3d" id="sc-combo">Ctrl + C</div>
+          <div style="font-size:0.84rem; color:var(--light);" id="sc-hint">Press on your physical keyboard or tap modifier + key below!</div>
+        </div>
+
+        <div class="finger-bar">
+          <span class="finger-chip" id="finger-hint">👆 Tap typing box to use Phone/PC keyboard</span>
+          <button class="pill-3d" onclick="toggleKeyboard()" id="kbd-toggle-btn">Hide 3D Keyboard</button>
+        </div>
+
+        <div class="kbd-3d" id="kbd-wrap"></div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 2: SMART TEXT STUDIO -->
+    <section id="ws-studio" style="display:none;">
+      <div class="card-3d">
+        <div class="pill-row" style="margin-bottom:16px;">
+          <button class="pill-3d active" onclick="openStudioTool('cleaner', this)">✨ AI Text Cleaner & Voice Pad</button>
+          <button class="pill-3d" onclick="openStudioTool('diff', this)">🔍 Diff Checker</button>
+          <button class="pill-3d" onclick="openStudioTool('card', this)">🖼 3D Quote Card Maker</button>
+        </div>
+
+        <div id="tool-cleaner">
+          <div class="stats-grid">
+            <div class="stat-3d"><b id="tx-words">0</b><span>Words</span></div>
+            <div class="stat-3d"><b id="tx-chars">0</b><span>Characters</span></div>
+            <div class="stat-3d"><b id="tx-read">0s</b><span>Read Time</span></div>
+            <div class="stat-3d"><b id="tx-speak">0s</b><span>Speak Time</span></div>
+          </div>
+          <textarea id="studio-text" class="ctrl" rows="7" style="width:100%; margin-bottom:12px;" placeholder="Paste ChatGPT/Gemini text, essays, or click Voice Type below to speak in Hindi or English..." oninput="analyzeText()"></textarea>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-3d primary" onclick="cleanAiMarkdown()">✨ Clean AI Marks (** ##)</button>
+            <button class="btn-3d sky" id="voice-btn" onclick="toggleVoiceDictation()">🎤 Voice Type (EN/HI)</button>
+            <select id="voice-lang" class="ctrl" style="padding:7px 10px;">
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi (हिंदी)</option>
+            </select>
+            <button class="btn-3d" onclick="fixExtraSpaces()">Fix Spaces</button>
+            <button class="btn-3d" onclick="removeDupLines()">Remove Duplicates</button>
+            <button class="btn-3d" onclick="sortLines()">Sort A–Z</button>
+            <button class="btn-3d" onclick="changeCase('title')">Title Case</button>
+            <button class="btn-3d emerald" onclick="copyStudioText()">📋 Copy</button>
+            <button class="btn-3d" onclick="downloadStudioTxt()">⬇ Save .TXT</button>
+          </div>
+        </div>
+
+        <div id="tool-diff" style="display:none;">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700;">Original Draft</label>
+              <textarea id="diff-a" class="ctrl" rows="6" style="width:100%; margin-top:4px;" placeholder="Paste original text..."></textarea>
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700;">Edited Draft</label>
+              <textarea id="diff-b" class="ctrl" rows="6" style="width:100%; margin-top:4px;" placeholder="Paste modified text..."></textarea>
+            </div>
+          </div>
+          <button class="btn-3d primary" onclick="runDiff()">Compare Differences</button>
+          <div id="diff-out" style="margin-top:12px; padding:14px; border-radius:14px; background:#f8fafc; border:1px solid #cbd5e1; display:none; line-height:1.7;"></div>
+        </div>
+
+        <div id="tool-card" style="display:none;">
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <textarea id="qc-text" class="ctrl" rows="4" oninput="drawQuoteCard()">Master typing speed and transform your ideas into clean words every single day.</textarea>
+              <input type="text" id="qc-author" class="ctrl" value="— Jeetu Maurya | Textrofy.info" oninput="drawQuoteCard()" />
+              <select id="qc-theme" class="ctrl" onchange="drawQuoteCard()">
+                <option value="light">Pearl Light 3D</option>
+                <option value="indigo">Royal Indigo Gradient</option>
+                <option value="sunset">Warm Rose Pastel</option>
+                <option value="slate">Executive Dark Slate</option>
+              </select>
+              <button class="btn-3d primary" onclick="downloadQuoteCard()">⬇ Download HD Card (PNG)</button>
+            </div>
+            <div style="display:grid; place-items:center;">
+              <canvas id="qc-canvas" width="800" height="500" style="width:100%; max-width:440px; border-radius:18px; border:1px solid #cbd5e1; box-shadow:var(--shadow-3d);"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rich Long-Form SEO & Educational Content for Google AdSense Crawler -->
+    <article class="card-3d article-card">
+      <h2>Textrofy: Complete Multi-Language Typing Learning & Text Productivity Platform</h2>
+      <p>
+        <strong>Textrofy (textrofy.info)</strong>, founded by <strong>Jeetu Maurya</strong>, is built to solve two everyday digital challenges in one unified web workspace: helping learners build rapid, accurate typing skills across languages without expensive subscriptions, and giving writers, students, and office professionals fast tools to clean, compare, dictate, and format text directly in their browser.
+      </p>
+
+      <h3>1. Structured Multi-Language Typing Curriculum (Mobile & Desktop)</h3>
+      <p>
+        Most typing portals only support desktop QWERTY keyboards in English. Textrofy is engineered for modern learners using Android phones, iPhones, tablets, laptops, or external OTG physical keyboards. You can start from <strong>Easy (Home Row & Basic Characters)</strong>, progress to <strong>Medium (Daily Sentences & Matras)</strong>, and test yourself under real pressure in <strong>Hard & Timed Exam Modes</strong>.
+      </p>
+      <ul>
+        <li><strong>English Touch Typing:</strong> Learn proper finger placement with real-time finger guidance and smooth scrolling lines.</li>
+        <li><strong>Hindi Typing (हिंदी टाइपिंग):</strong> Practice Hindi vowels, consonants, matras, and government-exam style paragraphs smoothly.</li>
+        <li><strong>Numbers, Math & Data Entry:</strong> Sharpen speed on numerical keys, mathematical operators, percentages, and currency symbols.</li>
+        <li><strong>Interactive Shortcut Keys Lab:</strong> Master productivity combinations like <code>Ctrl+C</code>, <code>Ctrl+V</code>, <code>Ctrl+Z</code>, and <code>Ctrl+Shift+V</code> using either a physical keyboard or on-screen modifier buttons.</li>
+        <li><strong>Personal Certificates:</strong> Enter your full name and learning goal to earn a downloadable achievement certificate reflecting your genuine Net WPM and Accuracy.</li>
+      </ul>
+
+      <h3>2. Smart Text Studio for Writers, Students & Creators</h3>
+      <p>
+        With one click on the top switcher, Textrofy transforms into a privacy-first writing workbench. Remove messy Markdown stars (<code>**</code>) and invisible AI watermarks copied from chatbots, dictate notes hands-free using Hindi or English voice typing, compare document drafts side-by-side with our Diff Checker, or export shareable quote cards.
+      </p>
+      <p>
+        Need deeper tips on posture, finger charts, and exam speed? Read our complete <a href="typing-guide.html" style="color:var(--brand); font-weight:700;">Touch Typing & Shortcuts Handbook</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div>© <span id="yr"></span> <strong>Textrofy</strong> (textrofy.info) • Founded by <strong>Jeetu Maurya</strong></div>
+    <div class="footer-links">
+      <a href="typing-guide.html">Typing Guide</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact & Support</a>
+      <a href="privacy-policy.html">Privacy, Terms & Disclaimer</a>
+    </div>
+  </footer>
+
+  <!-- 3D Animated Certificate Result Modal -->
+  <div class="modal-bg" id="res-modal" onclick="if(event.target===this) closeResModal()">
+    <div class="modal-3d">
+      <h2 style="font-size:1.45rem; font-weight:800;">🎉 Practice Completed!</h2>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Your verified performance & 3D Certificate Preview:</p>
+
+      <div class="cert-3d-stage">
+        <div class="cert-preview-card">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--brand); letter-spacing:1px;">TEXTROFY ACADEMY • TEXTROFY.INFO</div>
+          <div style="font-size:1.25rem; font-weight:800; margin:4px 0;">Certificate of Achievement</div>
+          <div style="font-size:0.78rem; color:var(--light);">Awarded to</div>
+          <div id="pv-name" style="font-size:1.35rem; font-weight:800; color:var(--brand); margin:2px 0;">Learner</div>
+          <div id="pv-stats" style="font-size:0.85rem; font-weight:600; color:var(--ink);">0 WPM • 100% Accuracy</div>
+          <div id="pv-goal" style="font-size:0.74rem; color:var(--muted); margin-top:3px;"></div>
+          <div class="gold-seal">3D<br>VERIFIED</div>
+        </div>
+      </div>
+
+      <input type="text" id="cert-name-edit" class="ctrl" placeholder="Edit Name on Certificate..." oninput="syncModalName()" style="width:100%; margin-bottom:12px;" />
+
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-3d primary" onclick="downloadCert()">🏆 Download HD Certificate (PNG)</button>
+        <button class="btn-3d" onclick="closeResModal(); loadLesson();">↻ Practice Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    /* ==========================================================
+       1. LIVE 3D LIGHT BACKGROUND (THREE.JS)
+       ========================================================== */
+    (function initBg3D() {
+      const canvas = document.getElementById('bg-3d');
+      if (typeof THREE === 'undefined' || !canvas) return;
+      try {
+        const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        r.setSize(window.innerWidth, window.innerHeight);
+        const s = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+        cam.position.z = 16;
+        s.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const d1 = new THREE.DirectionalLight(0x818cf8, 0.9); d1.position.set(8, 12, 10);
+        const d2 = new THREE.DirectionalLight(0x38bdf8, 0.8); d2.position.set(-8, -8, 8);
+        s.add(d1, d2);
+
+        const geos = [new THREE.TorusGeometry(1.4, 0.38, 16, 40), new THREE.IcosahedronGeometry(1.2, 0), new THREE.OctahedronGeometry(1.1, 0)];
+        const cols = [0xe0e7ff, 0xbae6fd, 0xdbeafe, 0xfce7f3];
+        const items = [];
+        for (let i = 0; i < 7; i++) {
+          const m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshPhongMaterial({ color: cols[i % cols.length], shininess: 85, transparent: true, opacity: 0.6 }));
+          m.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 12, -5 - Math.random() * 8);
+          m.userData = { rx: (Math.random() - 0.5) * 0.008, ry: (Math.random() - 0.5) * 0.008, o: Math.random() * 6 };
+          s.add(m); items.push(m);
+        }
+        window.addEventListener('resize', () => { cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); r.setSize(window.innerWidth, window.innerHeight); });
+        let t = 0;
+        (function loop() {
+          requestAnimationFrame(loop); t += 0.012;
+          items.forEach(m => { m.rotation.x += m.userData.rx; m.rotation.y += m.userData.ry; m.position.y += Math.sin(t + m.userData.o) * 0.005; });
+          r.render(s, cam);
+        })();
+      } catch (e) {}
+    })();
+
+    /* ==========================================================
+       2. CONFETTI CELEBRATION ENGINE
+       ========================================================== */
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const parts = Array.from({ length: 75 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 5, vy: Math.random() * 5 + 3,
+        size: Math.random() * 7 + 5,
+        color: ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e'][Math.floor(Math.random() * 5)],
+        rot: Math.random() * 6
+      }));
+      let frames = 0;
+      (function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += 0.1;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (++frames < 130) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    /* ==========================================================
+       3. PROFILE, DASHBOARD STATS & LESSONS
+       ========================================================== */
+    const LESSONS = {
+      english: {
+        easy: "asdf jkl; asdf jkl; dad sad lad ask fall flask; a fast cat sat on a mat; keep calm and build steady finger rhythm.",
+        medium: "Consistent daily practice builds natural muscle memory. Rest your fingers lightly on the home row keys and look at the moving line.",
+        hard: "Precision always beats reckless speed! When developing professional touch-typing habits in 2026, aim for 98% accuracy first; 70+ WPM follows naturally."
+      },
+      hindi: {
+        easy: "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल व श ष स ह; घर चल, फल चख, सच कह, जल भर।",
+        medium: "प्रतिदिन दस मिनट हिंदी टाइपिंग का अभ्यास करने से आपकी गति और शुद्धता दोनों में बहुत तेजी से सुधार होता है।",
+        hard: "भारत में सरकारी परीक्षाओं और डिजिटल कार्यालयों में हिंदी एवं अंग्रेजी दोनों भाषाओं में तेज़ और सटीक टाइपिंग कौशल का विशेष महत्व है; नियमित अभ्यास सफलता की कुंजी है।"
+      },
+      math: {
+        easy: "1234 5678 90 10 25 48 73 96 100 250 500 1024 4096 8192 0123 4567 8900",
+        medium: "25 + 75 = 100; 144 / 12 = 12; 18 * 5 = 90; 500 - 125 = 375; (45 + 55) * 2 = 200; 15% of 800 = 120;",
+        hard: "E = mc^2; a^2 + b^2 = c^2; (3.14 * r^2) + [75% / 0.25] = {420.50}; $1,250.75 + Rs.4,999.00 = Total #100%;"
+      },
+      world: {
+        marathi: "दररोज दहा मिनिटे मराठी टायपिंगचा सराव केल्याने तुमचा वेग आणि अचूकता नक्कीच वाढते.",
+        bengali: "প্রতিদিন দশ মিনিট বাংলা টাইপিং অনুশীলন করলে আপনার লেখার গতি ও নির্ভুলতা দ্রুত বৃদ্ধি পাবে।",
+        tamil: "தினமும் பத்து நிமிடங்கள் தமிழ் தட்டச்சு பயிற்சி செய்தால் உங்கள் வேகமும் துல்லியமும் சிறப்பாக உயரும்.",
+        gujarati: "દરરોજ દસ મિનિટ ગુજરાતી ટાઇપિંગનો અભ્યાસ કરવાથી તમારી ઝડપ અને ચોકસાઈ ઝડપથી સુધરે છે.",
+        punjabi: "ਰੋਜ਼ਾਨਾ ਦਸ ਮਿੰਟ ਪੰਜਾਬੀ ਟਾਈਪਿੰਗ ਦਾ ਅਭਿਆਸ ਕਰਨ ਨਾਲ ਤੁਹਾਡੀ ਗਤੀ ਅਤੇ ਸ਼ੁੱਧਤਾ ਵਿੱਚ ਤੇਜ਼ੀ ਨਾਲ ਸੁਧਾਰ ਹੁੰਦਾ ਹੈ।",
+        spanish: "La practica diaria constante desarrolla memoria muscular natural para escribir rapido sin mirar el teclado.",
+        french: "La pratique quotidienne permet d'ameliorer rapidement votre vitesse de frappe et votre precision sur clavier.",
+        german: "Regelmaessiges Ueben verbessert Ihre Tippgeschwindigkeit und Genauigkeit auf jeder Tastatur spuerbar."
+      }
+    };
+
+    const SHORTCUTS = {
+      easy: [
+        { task: 'Copy Selected Text', combo: 'Ctrl + C', ctrl: true, shift: false, alt: false, key: 'c' },
+        { task: 'Paste Copied Text', combo: 'Ctrl + V', ctrl: true, shift: false, alt: false, key: 'v' },
+        { task: 'Undo Last Action', combo: 'Ctrl + Z', ctrl: true, shift: false, alt: false, key: 'z' },
+        { task: 'Select All Text', combo: 'Ctrl + A', ctrl: true, shift: false, alt: false, key: 'a' },
+        { task: 'Save Document', combo: 'Ctrl + S', ctrl: true, shift: false, alt: false, key: 's' }
+      ],
+      medium: [
+        { task: 'Cut Selected Text', combo: 'Ctrl + X', ctrl: true, shift: false, alt: false, key: 'x' },
+        { task: 'Make Text Bold', combo: 'Ctrl + B', ctrl: true, shift: false, alt: false, key: 'b' },
+        { task: 'Make Text Italic', combo: 'Ctrl + I', ctrl: true, shift: false, alt: false, key: 'i' },
+        { task: 'Find Word on Page', combo: 'Ctrl + F', ctrl: true, shift: false, alt: false, key: 'f' },
+        { task: 'Redo Action', combo: 'Ctrl + Y', ctrl: true, shift: false, alt: false, key: 'y' }
+      ],
+      hard: [
+        { task: 'Paste Plain Text', combo: 'Ctrl + Shift + V', ctrl: true, shift: true, alt: false, key: 'v' },
+        { task: 'Reopen Closed Tab', combo: 'Ctrl + Shift + T', ctrl: true, shift: true, alt: false, key: 't' },
+        { task: 'New Incognito Window', combo: 'Ctrl + Shift + N', ctrl: true, shift: true, alt: false, key: 'n' },
+        { task: 'Find & Replace', combo: 'Ctrl + H', ctrl: true, shift: false, alt: false, key: 'h' },
+        { task: 'Print Document', combo: 'Ctrl + P', ctrl: true, shift: false, alt: false, key: 'p' }
+      ]
+    };
+
+    const FINGER_MAP = {
+      q:'Left Pinky', a:'Left Pinky', z:'Left Pinky', '1':'Left Pinky',
+      w:'Left Ring', s:'Left Ring', x:'Left Ring', '2':'Left Ring',
+      e:'Left Middle', d:'Left Middle', c:'Left Middle', '3':'Left Middle',
+      r:'Left Index', f:'Left Index', v:'Left Index', t:'Left Index', g:'Left Index', b:'Left Index', '4':'Left Index', '5':'Left Index',
+      y:'Right Index', h:'Right Index', n:'Right Index', u:'Right Index', j:'Right Index', m:'Right Index', '6':'Right Index', '7':'Right Index',
+      i:'Right Middle', k:'Right Middle', ',':'Right Middle', '8':'Right Middle',
+      o:'Right Ring', l:'Right Ring', '.':'Right Ring', '9':'Right Ring',
+      p:'Right Pinky', ';':'Right Pinky', '0':'Right Pinky', ' ':'Thumb (Spacebar)'
+    };
+
+    function loadProfile() {
+      try {
+        document.getElementById('learner-name').value = localStorage.getItem('trf_name') || '';
+        document.getElementById('learner-goal').value = localStorage.getItem('trf_goal') || '';
+        document.getElementById('best-wpm-badge').textContent = localStorage.getItem('trf_best') || '0';
+        document.getElementById('sessions-badge').textContent = localStorage.getItem('trf_done') || '0';
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem('trf_name', document.getElementById('learner-name').value);
+        localStorage.setItem('trf_goal', document.getElementById('learner-goal').value);
+      } catch (e) {}
+    }
+
+    function recordCompletion(wpm) {
+      try {
+        const prevBest = parseInt(localStorage.getItem('trf_best') || '0', 10);
+        const done = parseInt(localStorage.getItem('trf_done') || '0', 10) + 1;
+        if (wpm > prevBest) localStorage.setItem('trf_best', String(wpm));
+        localStorage.setItem('trf_done', String(done));
+        loadProfile();
+      } catch (e) {}
+    }
+
+    /* ==========================================================
+       4. SOUND, NAVIGATION & TYPING ENGINE
+       ========================================================== */
+    let sfxOn = true, actx = null;
+    function beep(ok) {
+      if (!sfxOn) return;
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.connect(g); g.connect(actx.destination);
+        o.type = ok ? 'sine' : 'sawtooth';
+        o.frequency.value = ok ? 640 : 170;
+        g.gain.setValueAtTime(0.05, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.05);
+        o.start(); o.stop(actx.currentTime + 0.05);
+      } catch (e) {}
+    }
+    function toggleSfx() {
+      sfxOn = !sfxOn;
+      document.getElementById('sfx-btn').textContent = sfxOn ? '🔊 Sound' : '🔇 Muted';
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function switchWorkspace(ws) {
+      document.getElementById('ws-typing').style.display = ws === 'typing' ? 'block' : 'none';
+      document.getElementById('ws-studio').style.display = ws === 'studio' ? 'block' : 'none';
+      document.getElementById('tab-typing').classList.toggle('active', ws === 'typing');
+      document.getElementById('tab-studio').classList.toggle('active', ws === 'studio');
+      if (ws === 'studio') drawQuoteCard();
+    }
+
+    let curLang = 'english', targetChars = [], targetText = '';
+    let startTime = null, timerInt = null, finished = false;
+    let scIdx = 0, scScore = 0, scErr = 0, modState = { ctrl: false, shift: false, alt: false };
+    let kbdVisible = true, lastResult = { wpm: 0, acc: 100 };
+
+    const inputEl = document.getElementById('typing-input');
+    const streamEl = document.getElementById('typing-stream');
+    const viewportEl = document.getElementById('typing-viewport');
+
+    function setLang(lang, btn) {
+      curLang = lang;
+      document.querySelectorAll('#lang-pills .pill-3d').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('world-bar').style.display = lang === 'world' ? 'flex' : 'none';
+      loadLesson();
+    }
+
+    function applyCustomText() {
+      const val = document.getElementById('custom-text-in').value.trim();
+      if (val.length < 5) return showToast('Enter at least 5 characters!');
+      targetText = val;
+      initTypingSession();
+    }
+
+    function loadLesson() {
+      clearInterval(timerInt);
+      startTime = null; finished = false;
+      modState = { ctrl: false, shift: false, alt: false };
+
+      if (curLang === 'shortcuts') {
+        viewportEl.style.display = 'none';
+        document.getElementById('shortcut-box').classList.add('show');
+        scIdx = 0; scScore = 0; scErr = 0;
+        renderShortcutStep();
+        renderKeyboard('shortcuts');
+        updateStats(0, 100, 0, 0);
+        document.getElementById('finger-hint').textContent = '⌨️ Tap Ctrl/Shift/Alt + Key (or press on PC keyboard)';
+        return;
+      }
+
+      viewportEl.style.display = 'block';
+      document.getElementById('shortcut-box').classList.remove('show');
+      const lvl = document.getElementById('level-select').value;
+
+      if (curLang === 'world') {
+        const wl = document.getElementById('world-lang').value;
+        const isCust = wl === 'custom';
+        document.getElementById('custom-text-in').style.display = isCust ? 'block' : 'none';
+        document.getElementById('apply-custom-btn').style.display = isCust ? 'inline-flex' : 'none';
+        targetText = isCust ? (document.getElementById('custom-text-in').value.trim() || LESSONS.english.easy) : LESSONS.world[wl];
+      } else {
+        targetText = LESSONS[curLang][lvl];
+      }
+      initTypingSession();
+    }
+
+    function initTypingSession() {
+      targetChars = Array.from(targetText);
+      inputEl.value = '';
+      streamEl.innerHTML = '';
+      viewportEl.scrollTop = 0;
+
+      let wordDiv = document.createElement('span');
+      wordDiv.className = 'word-unit';
+      targetChars.forEach((ch, idx) => {
+        if (ch === ' ') {
+          streamEl.appendChild(wordDiv);
+          const sp = document.createElement('span');
+          sp.className = 'ch'; sp.dataset.i = idx; sp.innerHTML = '&nbsp;';
+          streamEl.appendChild(sp);
+          wordDiv = document.createElement('span');
+          wordDiv.className = 'word-unit';
+        } else {
+          const sp = document.createElement('span');
+          sp.className = 'ch'; sp.dataset.i = idx; sp.textContent = ch;
+          wordDiv.appendChild(sp);
+        }
+      });
+      if (wordDiv.childNodes.length) streamEl.appendChild(wordDiv);
+
+      const first = streamEl.querySelector('.ch[data-i="0"]');
+      if (first) first.classList.add('cur');
+
+      const tLimit = parseInt(document.getElementById('time-select').value, 10);
+      updateStats(0, 100, 0, tLimit);
+      renderKeyboard(curLang);
+      highlightNextKey(targetChars[0]);
+    }
+
+    function focusTyping() {
+      if (curLang === 'shortcuts') return;
+      inputEl.focus();
+      viewportEl.classList.add('focused');
+    }
+
+    inputEl.addEventListener('blur', () => viewportEl.classList.remove('focused'));
+    inputEl.addEventListener('input', handleTextInput);
+
+    function handleTextInput() {
+      if (finished || curLang === 'shortcuts') return;
+      if (!startTime && inputEl.value.length > 0) startTimer();
+
+      const typed = Array.from(inputEl.value);
+      const spans = streamEl.querySelectorAll('.ch');
+      let errs = 0, correct = 0;
+
+      spans.forEach((sp, idx) => {
+        sp.classList.remove('ok', 'err', 'cur');
+        if (idx < typed.length) {
+          if (typed[idx] === targetChars[idx]) { sp.classList.add('ok'); correct++; }
+          else { sp.classList.add('err'); errs++; }
+        } else if (idx === typed.length) {
+          sp.classList.add('cur');
+        }
+      });
+
+      if (typed.length > 0) {
+        const lastIdx = typed.length - 1;
+        beep(typed[lastIdx] === targetChars[lastIdx]);
+      }
+
+      const curSpan = streamEl.querySelector('.ch.cur');
+      if (curSpan) {
+        viewportEl.scrollTop = Math.max(0, curSpan.offsetTop - viewportEl.clientHeight / 2 + 18);
+        highlightNextKey(targetChars[typed.length]);
+      }
+
+      const elapsedSec = startTime ? Math.max((Date.now() - startTime) / 1000, 2) : 2;
+      const netWpm = Math.max(0, Math.round((correct / 5) / (elapsedSec / 60)));
+      const acc = typed.length ? Math.max(0, Math.round((correct / typed.length) * 100)) : 100;
+
+      document.getElementById('st-wpm').textContent = netWpm;
+      document.getElementById('st-acc').textContent = acc + '%';
+      document.getElementById('st-err').textContent = errs;
+
+      if (typed.length >= targetChars.length) {
+        finishSession(netWpm, acc);
+      }
+    }
+
+    function startTimer() {
+      startTime = Date.now();
+      const limit = parseInt(document.getElementById('time-select').value, 10);
+      timerInt = setInterval(() => {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        if (limit > 0) {
+          const rem = Math.max(0, limit - sec);
+          document.getElementById('st-time').textContent = fmtTime(rem);
+          if (rem === 0) {
+            if (inputEl.value.trim().length < 3) {
+              clearInterval(timerInt);
+              showToast('Time up! Type at least a few words to earn a certificate.');
+              loadLesson();
+              return;
+            }
+            const wpm = parseInt(document.getElementById('st-wpm').textContent, 10);
+            const acc = parseInt(document.getElementById('st-acc').textContent, 10);
+            finishSession(wpm, acc);
+          }
+        } else {
+          document.getElementById('st-time').textContent = fmtTime(sec);
+        }
+      }, 400);
+    }
+
+    function fmtTime(s) {
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function updateStats(w, a, e, t) {
+      document.getElementById('st-wpm').textContent = w;
+      document.getElementById('st-acc').textContent = a + '%';
+      document.getElementById('st-err').textContent = e;
+      document.getElementById('st-time').textContent = fmtTime(t);
+    }
+
+    function finishSession(wpm, acc) {
+      if (finished) return;
+      finished = true;
+      clearInterval(timerInt);
+      lastResult = { wpm: Math.max(1, wpm), acc };
+      recordCompletion(lastResult.wpm);
+      launchConfetti();
+
+      const nm = document.getElementById('learner-name').value.trim() || 'Typing Learner';
+      const goal = document.getElementById('learner-goal').value.trim() || `${curLang.toUpperCase()} Mastery`;
+      document.getElementById('cert-name-edit').value = nm === 'Typing Learner' ? '' : nm;
+      document.getElementById('pv-name').textContent = nm;
+      document.getElementById('pv-stats').textContent = `${lastResult.wpm} WPM • ${lastResult.acc}% Accuracy`;
+      document.getElementById('pv-goal').textContent = `Track: ${goal}`;
+      document.getElementById('res-modal').classList.add('open');
+    }
+
+    function syncModalName() {
+      const val = document.getElementById('cert-name-edit').value.trim();
+      document.getElementById('pv-name').textContent = val || 'Typing Learner';
+      if (val) {
+        document.getElementById('learner-name').value = val;
+        saveProfile();
+      }
+    }
+
+    function closeResModal() { document.getElementById('res-modal').classList.remove('open'); }
+
+    function downloadCert() {
+      const name = document.getElementById('pv-name').textContent.trim() || 'Typing Learner';
+      const goal = document.getElementById('learner-goal').value.trim() || `${curLang.toUpperCase()} (${document.getElementById('level-select').value.toUpperCase()})`;
+      const certId = 'TRF-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+
+      const c = document.createElement('canvas'); c.width = 1200; c.height = 800;
+      const ctx = c.getContext('2d');
+
+      // Realistic 3D Layered Parchment Gradient
+      const bg = ctx.createLinearGradient(0, 0, 1200, 800);
+      bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#eef2ff');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 800);
+
+      // Outer Indigo + Inner Gold Borders
+      ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(24, 24, 1152, 752);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.strokeRect(46, 46, 1108, 708);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('TEXTROFY TYPING ACADEMY  •  HTTPS://TEXTROFY.INFO', 600, 118);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 58px sans-serif';
+      ctx.fillText('Certificate of Achievement', 600, 198);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '26px sans-serif';
+      ctx.fillText('This verified credential is proudly presented to', 600, 275);
+
+      ctx.fillStyle = '#4338ca'; ctx.font = 'bold 56px sans-serif';
+      ctx.fillText(name, 600, 355);
+
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(280, 382); ctx.lineTo(920, 382); ctx.stroke();
+
+      ctx.fillStyle = '#1e293b'; ctx.font = '28px sans-serif';
+      ctx.fillText(`For successfully completing ${goal} assessment`, 600, 442);
+      ctx.fillStyle = '#059669'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(`Speed: ${lastResult.wpm} Net WPM   |   Accuracy: ${lastResult.acc}%`, 600, 502);
+
+      // 3D Gold Seal on Canvas
+      const seal = ctx.createRadialGradient(585, 605, 10, 600, 620, 58);
+      seal.addColorStop(0, '#fef08a'); seal.addColorStop(0.6, '#f59e0b'); seal.addColorStop(1, '#b45309');
+      ctx.fillStyle = seal; ctx.beginPath(); ctx.arc(600, 620, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('VERIFIED', 600, 616);
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('TEXTROFY', 600, 638);
+
+      // Left Date & Cert ID | Right Founder Signature
+      ctx.textAlign = 'left'; ctx.fillStyle = '#475569'; ctx.font = '20px sans-serif';
+      ctx.fillText(`Date: ${new Date().toLocaleDateString()}`, 105, 645);
+      ctx.fillText(`Credential ID: ${certId}`, 105, 678);
+
+      ctx.textAlign = 'right'; ctx.fillStyle = '#0f172a'; ctx.font = 'italic bold 30px Georgia, serif';
+      ctx.fillText('Jeetu Maurya', 1095, 642);
+      ctx.font = '19px sans-serif'; ctx.fillStyle = '#64748b';
+      ctx.fillText('Founder, Textrofy.info', 1095, 676);
+
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `Textrofy-Certificate-${name.replace(/\s+/g, '-')}.png`;
+      a.click();
+      showToast('🏆 HD Certificate Downloaded!');
+    }
+
+    /* ==========================================================
+       5. SHORTCUTS & 3D INTERACTIVE KEYBOARD
+       ========================================================== */
+    function renderShortcutStep() {
+      const lvl = document.getElementById('level-select').value;
+      const list = SHORTCUTS[lvl];
+      const item = list[scIdx % list.length];
+      document.getElementById('sc-task').textContent = `Task (${scIdx + 1}/${list.length}): ${item.task}`;
+      document.getElementById('sc-combo').textContent = item.combo;
+      document.getElementById('st-wpm').textContent = scScore * 12;
+      document.getElementById('st-err').textContent = scErr;
+      const tot = scScore + scErr;
+      document.getElementById('st-acc').textContent = (tot ? Math.round((scScore / tot) * 100) : 100) + '%';
+    }
+
+    function checkShortcut(ctrl, shift, alt, key) {
+      if (curLang !== 'shortcuts') return;
+      const lvl = document.getElementById('level-select').value;
+      const list = SHORTCUTS[lvl];
+      const item = list[scIdx % list.length];
+      if (ctrl === item.ctrl && shift === item.shift && alt === item.alt && key.toLowerCase() === item.key) {
+        beep(true); scScore++; scIdx++;
+        showToast('✓ Correct Shortcut!');
+        modState = { ctrl: false, shift: false, alt: false };
+        if (scIdx >= list.length) {
+          const acc = Math.round((scScore / (scScore + scErr)) * 100);
+          finishSession(scScore * 12, acc);
+        } else {
+          renderShortcutStep();
+        }
+        renderKeyboard('shortcuts');
+      } else {
+        beep(false); scErr++; renderShortcutStep();
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      if (curLang !== 'shortcuts' || document.getElementById('ws-typing').style.display === 'none') return;
+      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
+      if (e.ctrlKey || e.altKey) {
+        e.preventDefault();
+        checkShortcut(e.ctrlKey, e.shiftKey, e.altKey, e.key);
+      }
+    });
+
+    const KBD_LAYOUTS = {
+      english: [['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',';'],['z','x','c','v','b','n','m',',','.','⌫'],['Space']],
+      hindi: [['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ'],['क','ख','ग','घ','च','छ','ज','झ','ट','ठ'],['त','थ','द','ध','न','प','फ','ब','भ','म'],['य','र','ल','व','श','ष','स','ह','ा','ि','ी','ु','ू','े','ै','ो','ौ','ं','्','⌫'],['Space']],
+      math: [['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','=','%','^','(',')','⌫'],['{','}','[',']','.',',','$','₹','Space']],
+      shortcuts: [['Ctrl','Shift','Alt','a','b','c','f','h','i'],['n','p','s','t','v','x','y','z']]
+    };
+
+    function renderKeyboard(lang) {
+      const wrap = document.getElementById('kbd-wrap');
+      const rows = KBD_LAYOUTS[lang] || KBD_LAYOUTS.english;
+      wrap.innerHTML = '';
+      rows.forEach(row => {
+        const rDiv = document.createElement('div'); rDiv.className = 'kbd-row';
+        row.forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'key-3d' + (k === 'Space' ? ' space' : '') + (['Ctrl','Shift','Alt','⌫'].includes(k) ? ' wide' : '');
+          if ((k === 'Ctrl' && modState.ctrl) || (k === 'Shift' && modState.shift) || (k === 'Alt' && modState.alt)) btn.classList.add('mod-on');
+          btn.dataset.key = k;
+          btn.textContent = k === 'Space' ? 'SPACEBAR' : k.toUpperCase();
+          btn.onclick = () => onVirtualKey(k);
+          rDiv.appendChild(btn);
+        });
+        wrap.appendChild(rDiv);
+      });
+    }
+
+    function onVirtualKey(k) {
+      if (curLang === 'shortcuts') {
+        if (k === 'Ctrl') { modState.ctrl = !modState.ctrl; renderKeyboard('shortcuts'); return; }
+        if (k === 'Shift') { modState.shift = !modState.shift; renderKeyboard('shortcuts'); return; }
+        if (k === 'Alt') { modState.alt = !modState.alt; renderKeyboard('shortcuts'); return; }
+        checkShortcut(modState.ctrl, modState.shift, modState.alt, k);
+        return;
+      }
+      if (finished) return;
+      if (k === '⌫') { const a = Array.from(inputEl.value); a.pop(); inputEl.value = a.join(''); }
+      else { inputEl.value += (k === 'Space' ? ' ' : k); }
+      handleTextInput();
+    }
+
+    function highlightNextKey(ch) {
+      document.querySelectorAll('.key-3d.next').forEach(x => x.classList.remove('next'));
+      if (!ch) return;
+      const target = ch === ' ' ? 'Space' : ch.toLowerCase();
+      document.querySelectorAll('.key-3d').forEach(btn => {
+        if (btn.dataset.key.toLowerCase() === target) btn.classList.add('next');
+      });
+      const finger = FINGER_MAP[ch.toLowerCase()];
+      document.getElementById('finger-hint').textContent = finger
+        ? `👆 Next: "${ch === ' ' ? 'SPACE' : ch}" → Use ${finger}`
+        : `👆 Next Character: "${ch}"`;
+    }
+
+    function toggleKeyboard() {
+      kbdVisible = !kbdVisible;
+      document.getElementById('kbd-wrap').style.display = kbdVisible ? 'block' : 'none';
+      document.getElementById('kbd-toggle-btn').textContent = kbdVisible ? 'Hide 3D Keyboard' : 'Show 3D Keyboard';
+    }
+
+    /* ==========================================================
+       6. WORKSPACE 2: SMART TEXT STUDIO + VOICE DICTATION
+       ========================================================== */
+    function openStudioTool(name, btn) {
+      ['cleaner','diff','card'].forEach(t => document.getElementById('tool-' + t).style.display = t === name ? 'block' : 'none');
+      document.querySelectorAll('#ws-studio .pill-3d').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (name === 'card') drawQuoteCard();
+    }
+
+    function analyzeText() {
+      const val = document.getElementById('studio-text').value;
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById('tx-words').textContent = words;
+      document.getElementById('tx-chars').textContent = val.length;
+      document.getElementById('tx-read').textContent = Math.ceil(words / 3.5) + 's';
+      document.getElementById('tx-speak').textContent = Math.ceil(words / 2.2) + 's';
+    }
+    function cleanAiMarkdown() {
+      const el = document.getElementById('studio-text');
+      el.value = el.value.replace(/\*\*|__|~~|`/g, '').replace(/^#+\s*/gm, '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+      analyzeText(); showToast('✨ AI Formatting Cleaned!');
+    }
+    function fixExtraSpaces() {
+      const el = document.getElementById('studio-text');
+      el.value = el.value.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      analyzeText(); showToast('Spaces Fixed!');
+    }
+    function removeDupLines() {
+      const el = document.getElementById('studio-text');
+      el.value = [...new Set(el.value.split('\n'))].join('\n');
+      analyzeText(); showToast('Duplicates Removed!');
+    }
+    function sortLines() {
+      const el = document.getElementById('studio-text');
+      el.value = el.value.split('\n').sort((a,b) => a.localeCompare(b)).join('\n');
+      analyzeText(); showToast('Sorted A–Z!');
+    }
+    function changeCase(t) {
+      const el = document.getElementById('studio-text');
+      el.value = t === 'upper' ? el.value.toUpperCase() : el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      analyzeText();
+    }
+    function copyStudioText() {
+      navigator.clipboard.writeText(document.getElementById('studio-text').value).then(() => showToast('📋 Copied!'));
+    }
+    function downloadStudioTxt() {
+      const blob = new Blob([document.getElementById('studio-text').value], { type: 'text/plain' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Textrofy-Clean.txt'; a.click();
+    }
+
+    let recog = null, listening = false;
+    function toggleVoiceDictation() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Voice typing is supported in Chrome / Edge browsers.');
+      if (listening && recog) { recog.stop(); return; }
+      recog = new SR();
+      recog.lang = document.getElementById('voice-lang').value;
+      recog.continuous = true;
+      recog.interimResults = false;
+      recog.onstart = () => { listening = true; document.getElementById('voice-btn').textContent = '⏹ Stop Listening...'; };
+      recog.onend = () => { listening = false; document.getElementById('voice-btn').textContent = '🎤 Voice Type (EN/HI)'; };
+      recog.onresult = e => {
+        const txt = Array.from(e.results).slice(-1)[0][0].transcript;
+        const box = document.getElementById('studio-text');
+        box.value = (box.value ? box.value + ' ' : '') + txt;
+        analyzeText();
+      };
+      recog.start();
+    }
+
+    function runDiff() {
+      const a = document.getElementById('diff-a').value.split(/\s+/);
+      const b = document.getElementById('diff-b').value.split(/\s+/);
+      const out = document.getElementById('diff-out');
+      out.style.display = 'block';
+      let html = '';
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if (a[i] === b[i]) html += (a[i] || '') + ' ';
+        else {
+          if (a[i]) html += `<span style="background:#fee2e2;color:#b91c1c;text-decoration:line-through;padding:1px 4px;border-radius:4px;">${a[i]}</span> `;
+          if (b[i]) html += `<span style="background:#dcfce7;color:#15803d;padding:1px 4px;border-radius:4px;">${b[i]}</span> `;
+        }
+      }
+      out.innerHTML = html || 'Both drafts match!';
+    }
+
+    function drawQuoteCard() {
+      const c = document.getElementById('qc-canvas'), ctx = c.getContext('2d');
+      const txt = document.getElementById('qc-text').value || 'Your Quote Here';
+      const auth = document.getElementById('qc-author').value;
+      const th = document.getElementById('qc-theme').value;
+      const bgMap = {
+        light: ['#ffffff', '#e0e7ff', '#0f172a', '#4f46e5'],
+        indigo: ['#4f46e5', '#0ea5e9', '#ffffff', '#e0e7ff'],
+        sunset: ['#fff1f2', '#fef3c7', '#1e293b', '#e11d48'],
+        slate: ['#0f172a', '#1e293b', '#f8fafc', '#38bdf8']
+      }[th];
+      const grad = ctx.createLinearGradient(0, 0, 800, 500);
+      grad.addColorStop(0, bgMap[0]); grad.addColorStop(1, bgMap[1]);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 500);
+      ctx.fillStyle = bgMap[2]; ctx.font = 'bold 34px sans-serif';
+      const words = txt.split(' '); let line = '', y = 160;
+      words.forEach(w => {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > 660) { ctx.fillText(line, 70, y); line = w + ' '; y += 48; }
+        else line = test;
+      });
+      ctx.fillText(line, 70, y);
+      ctx.fillStyle = bgMap[3]; ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(auth, 70, 430);
+    }
+    function downloadQuoteCard() {
+      const a = document.createElement('a');
+      a.href = document.getElementById('qc-canvas').toDataURL('image/png');
+      a.download = 'Textrofy-Quote-Card.png'; a.click(); showToast('🖼 Card Saved!');
+    }
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    loadProfile();
+    loadLesson();
+  </script>
+</body>
+</html>
