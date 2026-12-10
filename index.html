@@ -3,320 +3,308 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Textrofy — 3D Multi-Language Typing Academy & Smart Text Studio</title>
-  <meta name="description" content="Master touch typing in English, Hindi, Math, Shortcuts & World Languages on mobile or PC with live WPM, finger guide, 3D certificates, and Textrofy Smart Text Studio." />
-  <meta name="keywords" content="Textrofy, typing practice online, hindi typing test, english touch typing, keyboard shortcuts trainer, typing certificate, text cleaner, diff checker" />
+  <title>Textrofy — Typing Academy, Smart Text Studio, Image Compressor & Daily Tools</title>
+  <meta name="description" content="Free all-in-one Typing Academy (English, Hindi, Math, Shortcuts), Smart Text Studio (Voice typing, Read aloud, AI cleaner, Diff checker), Image to PDF & KB Compressor, and QR/Age/EMI Tools." />
+  <meta name="keywords" content="Textrofy, hindi typing practice, english typing test, image compressor kb mb, image to pdf, qr code generator, remove ai metadata, text cleaner" />
   <meta name="author" content="Jeetu Maurya" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://textrofy.info/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- Google AdSense अप्रूवल मिलने के बाद Auto Ads का <script> कोड यहाँ पेस्ट करें -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <!-- Google AdSense अप्रूवल के बाद Auto Ads का <script> कोड यहाँ लगाएं -->
 
   <style>
     :root {
-      --bg: #f3f6ff;
-      --surface: rgba(255, 255, 255, 0.88);
-      --solid: #ffffff;
+      --bg-a: #effcf9;
+      --bg-b: #ebf3ff;
+      --surface: rgba(255, 255, 255, 0.94);
       --ink: #0f172a;
       --muted: #475569;
       --light: #64748b;
-      --brand: #4f46e5;
-      --brand-2: #6366f1;
-      --brand-deep: #3730a3;
-      --sky: #0ea5e9;
-      --green: #10b981;
-      --red: #ef4444;
-      --gold: #f59e0b;
-      --border: rgba(15, 23, 42, 0.08);
-      --shadow-3d: 0 20px 44px -14px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(79, 70, 229, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --teal: #0d9488;
+      --teal-d: #115e59;
+      --blue: #2563eb;
+      --blue-d: #1e40af;
+      --violet: #7c3aed;
+      --violet-d: #5b21b6;
+      --amber: #d97706;
+      --amber-d: #92400e;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow-3d: 0 18px 40px -14px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(13, 148, 136, 0.06), inset 0 1px 0 rgba(255,255,255,0.95);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: linear-gradient(180deg, #f8faff 0%, #eaf0ff 100%);
+      background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 100%);
       color: var(--ink);
       min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.55;
     }
     #bg-3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 200; pointer-events: none; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 220; pointer-events: none; }
 
-    /* Header */
+    /* Ultra-Clean Responsive Header */
     header {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
     }
     .nav-wrap {
-      max-width: 1200px; margin: 0 auto; padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 10px;
     }
+    @media (min-width: 860px) {
+      .nav-wrap { flex-direction: row; align-items: center; justify-content: space-between; padding: 11px 18px; }
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+    @media (min-width: 860px) { .brand-row { width: auto; } }
+
     .brand {
       display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
-      font-weight: 800; font-size: 1.18rem; letter-spacing: -0.3px;
+      font-weight: 800; font-size: 1.2rem; letter-spacing: -0.3px; flex-shrink: 0;
     }
     .logo-3d {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--brand), var(--sky));
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--teal), var(--blue), var(--violet));
       color: #fff; display: grid; place-items: center;
-      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.35), inset 0 -3px 0 rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.45);
       transform: perspective(300px) rotateY(-12deg) rotateX(6deg);
       transition: transform 0.25s ease;
     }
     .brand:hover .logo-3d { transform: perspective(300px) rotateY(12deg) rotateX(-6deg) scale(1.06); }
-    .brand span { color: var(--brand); }
+    .brand span { color: var(--teal); }
+    .brand small { display: block; font-size: 0.65rem; font-weight: 700; color: var(--light); letter-spacing: 0.4px; }
 
+    /* 4-Studio Switcher: 2x2 Grid on Mobile, Inline Pill on Desktop */
     .mode-switch {
-      display: inline-flex; padding: 4px; border-radius: 14px;
-      background: #e8edff; border: 1px solid #c7d2fe;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06); gap: 4px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+      padding: 5px; border-radius: 16px; background: #e2f3f0; border: 1px solid #99f6e4;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05); width: 100%;
+    }
+    @media (min-width: 700px) {
+      .mode-switch { display: inline-flex; width: auto; }
     }
     .switch-btn {
-      border: none; background: transparent; padding: 8px 13px; border-radius: 10px;
-      font-family: inherit; font-weight: 700; font-size: 0.82rem; color: var(--muted);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+      border: none; background: transparent; padding: 8px 10px; border-radius: 11px;
+      font-family: inherit; font-weight: 700; font-size: 0.78rem; color: var(--muted);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.2s ease; min-width: 0;
     }
     .switch-btn.active {
-      background: #ffffff; color: var(--brand);
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.16), 0 2px 0 #cbd5e1;
-      transform: translateY(-1px);
+      background: #ffffff; color: var(--teal-d);
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.16), 0 2px 0 #cbd5e1;
     }
-    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.86rem; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--brand); }
+    .switch-btn.active[data-sec="studio"] { color: var(--blue-d); }
+    .switch-btn.active[data-sec="image"] { color: var(--violet-d); }
+    .switch-btn.active[data-sec="tools"] { color: var(--amber-d); }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 18px 14px 56px; }
+    main { max-width: 1200px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
-    /* 3D Elevated Cards & Tactile Buttons */
+    /* Cards & 3D Buttons (Strict zero-overflow rules!) */
     .card-3d {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 24px;
-      box-shadow: var(--shadow-3d);
-      padding: 20px;
-      margin-bottom: 20px;
-      transition: transform 0.25s ease;
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.96); border-radius: 22px;
+      box-shadow: var(--shadow-3d); padding: 16px; margin-bottom: 18px;
+      width: 100%; max-width: 100%; min-width: 0;
+      animation: secIn 0.25s ease;
     }
+    @media (min-width: 760px) { .card-3d { padding: 22px; border-radius: 24px; } }
+    @keyframes secIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .btn-3d {
       border: 1px solid #cbd5e1; background: linear-gradient(180deg, #ffffff, #f1f5f9);
-      color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.82rem;
-      padding: 9px 14px; border-radius: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
+      color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.8rem;
+      padding: 9px 12px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15,23,42,0.05);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
-      white-space: nowrap;
+      max-width: 100%; min-width: 0; text-align: center;
     }
     .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
-    .btn-3d.primary {
-      background: linear-gradient(180deg, #6366f1, #4f46e5); color: #fff; border-color: #4338ca;
-      box-shadow: 0 4px 0 var(--brand-deep), 0 10px 20px rgba(79, 70, 229, 0.28);
-    }
-    .btn-3d.primary:active { box-shadow: 0 1px 0 var(--brand-deep); }
-    .btn-3d.sky {
-      background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; border-color: #0369a1;
-      box-shadow: 0 4px 0 #075985, 0 10px 18px rgba(14, 165, 233, 0.25);
-    }
-    .btn-3d.emerald {
-      background: linear-gradient(180deg, #34d399, #059669); color: #fff; border-color: #047857;
-      box-shadow: 0 4px 0 #065f46, 0 10px 18px rgba(16, 185, 129, 0.24);
-    }
+    .btn-3d.primary { background: linear-gradient(180deg, #14b8a6, #0d9488); color: #fff; border-color: #0f766e; box-shadow: 0 4px 0 var(--teal-d); }
+    .btn-3d.blue { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; border-color: #1d4ed8; box-shadow: 0 4px 0 var(--blue-d); }
+    .btn-3d.violet { background: linear-gradient(180deg, #8b5cf6, #7c3aed); color: #fff; border-color: #6d28d9; box-shadow: 0 4px 0 var(--violet-d); }
+    .btn-3d.gold { background: linear-gradient(180deg, #fbbf24, #d97706); color: #fff; border-color: #b45309; box-shadow: 0 4px 0 var(--amber-d); }
 
-    /* Learner Profile & Mini Dashboard Strip */
-    .profile-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-radius: 18px;
-      background: linear-gradient(135deg, #ffffff, #eef2ff);
-      border: 1px solid #c7d2fe; margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.07);
-    }
-    .profile-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
     .ctrl {
+      width: 100%; min-width: 0; max-width: 100%;
       padding: 9px 12px; border-radius: 11px; border: 1px solid #cbd5e1; background: #fff;
       font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink); outline: none;
-      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
     }
-    .ctrl:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
-    .badge-3d {
-      padding: 6px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
-      font-size: 0.78rem; font-weight: 800; color: var(--brand);
-      box-shadow: 0 3px 0 #e2e8f0; display: inline-flex; align-items: center; gap: 5px;
-    }
+    .ctrl:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
+    .ctrl-auto { width: auto; }
 
-    /* Language & Level Toolbar */
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    /* Profile & Zero-to-Hero Roadmap */
+    .hero-profile {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 55%, #eff6ff 100%);
+      border: 1px solid #99f6e4; border-radius: 22px; padding: 14px;
+      margin-bottom: 16px; box-shadow: var(--shadow-3d); width: 100%; max-width: 100%;
+    }
+    .prof-top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 760px) { .prof-top { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .prof-inputs { display: grid; grid-template-columns: 1fr; gap: 8px; flex: 1; min-width: 0; }
+    @media (min-width: 540px) { .prof-inputs { grid-template-columns: 1fr 1fr; } }
+
+    .rank-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-3d {
+      padding: 6px 10px; border-radius: 10px; background: #fff; border: 1px solid #cbd5e1;
+      font-size: 0.76rem; font-weight: 800; color: var(--teal-d);
+      box-shadow: 0 3px 0 #e2e8f0; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .chip-3d.rank-pill { background: linear-gradient(135deg, #fef3c7, #fffbeb); border-color: #fcd34d; color: var(--amber-d); }
+
+    .roadmap-wrap { border-top: 1px dashed #99f6e4; padding-top: 10px; }
+    .roadmap-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.79rem; font-weight: 800; color: var(--teal-d); margin-bottom: 8px; }
+    .task-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .task-strip::-webkit-scrollbar { display: none; }
+    .task-pill {
+      white-space: nowrap; padding: 7px 11px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 0 #e2e8f0; flex-shrink: 0;
+    }
+    .task-pill.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .task-pill.active { background: var(--teal); color: #fff; border-color: var(--teal-d); box-shadow: 0 3px 0 var(--teal-d); }
+
+    /* Toolbars & Pills */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
     .pill-3d {
-      padding: 8px 13px; border-radius: 11px; border: 1px solid #cbd5e1; background: #f8fafc;
-      color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 3px 0 #cbd5e1; transition: 0.15s;
+      padding: 7px 11px; border-radius: 11px; border: 1px solid #cbd5e1; background: #f8fafc;
+      color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 3px 0 #cbd5e1;
     }
-    .pill-3d.active {
-      background: linear-gradient(180deg, #6366f1, #4f46e5); color: #fff; border-color: #4338ca;
-      box-shadow: 0 3px 0 var(--brand-deep), 0 6px 14px rgba(79, 70, 229, 0.25);
-    }
+    .pill-3d.active { background: linear-gradient(180deg, #14b8a6, #0d9488); color: #fff; border-color: #0f766e; box-shadow: 0 3px 0 var(--teal-d); }
+    .pill-3d.blue-act.active { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #1d4ed8; box-shadow: 0 3px 0 var(--blue-d); }
+    .pill-3d.amber-act.active { background: linear-gradient(180deg, #fbbf24, #d97706); border-color: #b45309; box-shadow: 0 3px 0 var(--amber-d); }
 
-    /* Live Stats 3D Cubes */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 600px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-3d {
       background: linear-gradient(180deg, #ffffff, #f8fafc); border: 1px solid var(--border);
-      border-radius: 16px; padding: 11px 10px; text-align: center;
-      box-shadow: 0 5px 0 #e2e8f0, 0 10px 20px rgba(15, 23, 42, 0.04);
+      border-radius: 15px; padding: 10px 8px; text-align: center; box-shadow: 0 4px 0 #e2e8f0; min-width: 0;
     }
-    .stat-3d b { display: block; font-size: 1.3rem; font-weight: 800; color: var(--brand); line-height: 1.2; }
-    .stat-3d span { font-size: 0.72rem; font-weight: 700; color: var(--light); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-3d b { display: block; font-size: 1.2rem; font-weight: 800; color: var(--teal-d); line-height: 1.2; word-break: break-word; }
+    .stat-3d span { font-size: 0.69rem; font-weight: 700; color: var(--light); text-transform: uppercase; }
 
-    /* Typing Viewport */
+    .prog-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--blue)); transition: width 0.15s ease; }
+
+    .custom-panel { display: none; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .custom-panel.show { display: block; }
+
     .viewport-3d {
-      position: relative; height: 190px; overflow: hidden;
-      background: #ffffff; border: 2px solid #c7d2fe; border-radius: 20px;
-      padding: 18px 20px; cursor: text; margin-bottom: 10px;
-      box-shadow: inset 0 4px 12px rgba(79, 70, 229, 0.06), 0 6px 0 #e0e7ff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative; height: 185px; overflow: hidden;
+      background: #ffffff; border: 2px solid #99f6e4; border-radius: 18px;
+      padding: 16px; cursor: text; margin-bottom: 10px;
+      box-shadow: inset 0 4px 12px rgba(13, 148, 136, 0.06), 0 5px 0 #ccfbf1;
     }
-    .viewport-3d.focused {
-      border-color: var(--brand);
-      box-shadow: inset 0 4px 12px rgba(79, 70, 229, 0.08), 0 0 0 4px rgba(79, 70, 229, 0.14);
-    }
-    #typing-stream {
-      font-size: clamp(1.12rem, 2.4vw, 1.38rem); line-height: 1.88; font-weight: 600;
-      color: #94a3b8; user-select: none; word-wrap: break-word;
-    }
+    .viewport-3d.focused { border-color: var(--teal); box-shadow: inset 0 4px 12px rgba(13,148,136,0.08), 0 0 0 4px rgba(13,148,136,0.14); }
+    #typing-stream { font-size: 1.2rem; line-height: 1.85; font-weight: 600; color: #94a3b8; user-select: none; word-wrap: break-word; }
     .word-unit { display: inline-block; margin-right: 0.34em; }
-    .ch { position: relative; border-radius: 4px; transition: color 0.08s; }
+    .ch { position: relative; border-radius: 4px; }
     .ch.ok { color: #059669; }
     .ch.err { color: #dc2626; background: #fee2e2; text-decoration: underline; }
-    .ch.cur { background: #e0e7ff; color: var(--ink); }
-    .ch.cur::before {
-      content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 2.5px;
-      background: var(--brand); animation: caret 0.85s infinite;
-    }
+    .ch.cur { background: #ccfbf1; color: var(--ink); }
+    .ch.cur::before { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 2.5px; background: var(--teal); animation: caret 0.85s infinite; }
+    .bionic-b { font-weight: 800; color: #334155; }
     @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
     #typing-input { position: absolute; opacity: 0; pointer-events: none; width: 10px; height: 10px; top: 10px; left: 10px; }
 
-    /* Shortcut Challenge Box */
-    .shortcut-stage {
-      display: none; text-align: center; padding: 28px 16px;
-      background: linear-gradient(135deg, #ffffff, #eef2ff);
-      border: 2px solid #c7d2fe; border-radius: 20px; margin-bottom: 10px;
-      box-shadow: 0 6px 0 #e0e7ff;
-    }
+    .shortcut-stage { display: none; text-align: center; padding: 24px 12px; background: linear-gradient(135deg, #ffffff, #eff6ff); border: 2px solid #bfdbfe; border-radius: 18px; margin-bottom: 10px; }
     .shortcut-stage.show { display: block; }
-    .combo-3d {
-      display: inline-block; padding: 12px 26px; border-radius: 16px; margin: 12px 0;
-      background: linear-gradient(180deg, #ffffff, #eef2ff); color: var(--brand);
-      font-size: 1.55rem; font-weight: 800; border: 2px solid #a5b4fc;
-      box-shadow: 0 5px 0 #a5b4fc, 0 12px 24px rgba(79, 70, 229, 0.15);
-    }
+    .combo-3d { display: inline-block; padding: 10px 22px; border-radius: 14px; margin: 10px 0; background: #fff; color: var(--blue); font-size: 1.4rem; font-weight: 800; border: 2px solid #93c5fd; box-shadow: 0 4px 0 #93c5fd; }
 
-    /* Finger Guide & 3D Keyboard */
-    .finger-bar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted);
-    }
-    .finger-chip {
-      padding: 4px 10px; border-radius: 8px; background: #eef2ff; color: var(--brand); border: 1px solid #c7d2fe;
-    }
-    .kbd-3d {
-      background: linear-gradient(180deg, #e2e8f0, #cbd5e1); border: 1px solid #94a3b8;
-      border-radius: 18px; padding: 10px 6px; user-select: none;
-      box-shadow: 0 6px 0 #94a3b8, inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-    .kbd-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 5px; }
+    .finger-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; }
+    .finger-chip { padding: 5px 10px; border-radius: 9px; background: #f0fdfa; color: var(--teal-d); border: 1px solid #99f6e4; }
+    .streak-chip { padding: 5px 10px; border-radius: 9px; background: #fef3c7; color: var(--amber-d); border: 1px solid #fcd34d; }
+
+    .kbd-3d { background: linear-gradient(180deg, #e2e8f0, #cbd5e1); border: 1px solid #94a3b8; border-radius: 16px; padding: 8px 4px; user-select: none; box-shadow: 0 5px 0 #94a3b8; overflow-x: auto; }
+    .kbd-row { display: flex; justify-content: center; gap: 3px; margin-bottom: 4px; }
     .kbd-row:last-child { margin-bottom: 0; }
     .key-3d {
-      min-width: 28px; height: 37px; padding: 0 6px; border-radius: 9px;
+      min-width: 24px; height: 34px; padding: 0 5px; border-radius: 8px;
       background: linear-gradient(180deg, #ffffff, #f1f5f9); border: 1px solid #cbd5e1;
-      box-shadow: 0 3px 0 #94a3b8, 0 4px 6px rgba(15, 23, 42, 0.08);
-      display: grid; place-items: center; font-family: inherit; font-size: 0.76rem; font-weight: 800;
-      color: var(--ink); cursor: pointer; transition: transform 0.08s, box-shadow 0.08s;
+      box-shadow: 0 2px 0 #94a3b8; display: grid; place-items: center;
+      font-family: inherit; font-size: 0.72rem; font-weight: 800; color: var(--ink); cursor: pointer;
     }
-    .key-3d.wide { min-width: 56px; }
-    .key-3d.space { min-width: 148px; }
-    .key-3d.next {
-      background: linear-gradient(180deg, #818cf8, #4f46e5); color: #fff; border-color: #3730a3;
-      box-shadow: 0 3px 0 #312e81, 0 0 14px rgba(79, 70, 229, 0.45);
-      animation: keyPulse 1s infinite alternate;
+    .key-3d.wide { min-width: 48px; }
+    .key-3d.space { min-width: 110px; }
+    .key-3d.next { background: linear-gradient(180deg, #2dd4bf, #0d9488); color: #fff; border-color: #0f766e; box-shadow: 0 2px 0 #115e59; }
+    .key-3d.mod-on { background: var(--blue); color: #fff; border-color: var(--blue-d); }
+    .key-3d:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Responsive 2-Column Grids (Zero Horizontal Overflow!) */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; min-width: 0; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-2 > * { min-width: 0; max-width: 100%; }
+
+    .drop-zone {
+      border: 2px dashed #a78bfa; border-radius: 18px; padding: 22px 14px; text-align: center;
+      background: linear-gradient(135deg, #f5f3ff, #ffffff); cursor: pointer; margin-bottom: 16px;
+      word-break: break-word;
     }
-    @keyframes keyPulse { from { transform: translateY(0); } to { transform: translateY(-2px); } }
-    .key-3d.mod-on { background: #0ea5e9; color: #fff; border-color: #0369a1; box-shadow: 0 3px 0 #075985; }
-    .key-3d:active { transform: translateY(2px); box-shadow: 0 1px 0 #94a3b8; }
+    .img-box-panel { background: #f8fafc; border: 1px solid var(--border); padding: 13px; border-radius: 16px; min-width: 0; }
+    .img-preview-box {
+      border-radius: 16px; border: 1px solid var(--border); background: #f8fafc;
+      min-height: 200px; display: grid; place-items: center; overflow: hidden; padding: 8px; width: 100%;
+    }
+    .img-preview-box img { max-width: 100%; max-height: 290px; border-radius: 10px; object-fit: contain; display: block; }
+    .toggle-card {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 14px;
+      background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.83rem; min-width: 0; word-break: break-word;
+    }
+    .style-out-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); margin-bottom: 8px;
+      min-width: 0;
+    }
 
-    /* Text Studio */
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; min-width: 320px; }
+    .lb-table th, .lb-table td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    .lb-table th { color: var(--teal-d); font-weight: 800; background: #f0fdfa; }
+    .lb-you { background: #fefce8; font-weight: 800; }
 
-    /* Rich Editorial Content for SEO & AdSense */
-    .article-card h2 { font-size: 1.32rem; font-weight: 800; margin-bottom: 10px; color: var(--ink); }
-    .article-card h3 { font-size: 1.05rem; font-weight: 700; margin: 16px 0 6px; color: var(--brand-deep); }
-    .article-card p, .article-card li { font-size: 0.94rem; color: var(--muted); margin-bottom: 8px; }
-    .article-card ul { padding-left: 20px; }
+    .article-card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; }
+    .article-card h3 { font-size: 1.02rem; font-weight: 700; margin: 15px 0 6px; color: var(--teal-d); }
+    .article-card p, .article-card li { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .article-card ul { padding-left: 18px; }
 
+    /* Footer with all legal & guide pages cleanly placed at bottom */
     footer {
-      max-width: 1200px; margin: 0 auto; padding: 20px 16px 38px;
-      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--light);
+      max-width: 1200px; margin: 0 auto; padding: 22px 14px 40px;
+      border-top: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 12px; font-size: 0.85rem; color: var(--light);
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { text-decoration: none; color: var(--muted); font-weight: 700; }
-    .footer-links a:hover { color: var(--brand); }
+    @media (min-width: 760px) {
+      footer { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .footer-links a { text-decoration: none; color: var(--teal-d); font-weight: 700; }
+    .footer-links a:hover { text-decoration: underline; }
 
-    /* 3D Animated Certificate Modal */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(8px); display: none; place-items: center; padding: 14px;
-    }
+    /* Modal & Cert */
+    .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); display: none; place-items: center; padding: 14px; }
     .modal-bg.open { display: grid; }
-    .modal-3d {
-      background: #fff; border-radius: 26px; max-width: 580px; width: 100%; padding: 22px;
-      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.32); text-align: center;
-      animation: popModal 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-      max-height: 92vh; overflow-y: auto;
-    }
-    @keyframes popModal { from { opacity: 0; transform: scale(0.88) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-
+    .modal-3d { background: #fff; border-radius: 24px; max-width: 560px; width: 100%; padding: 20px; box-shadow: 0 30px 70px rgba(15,23,42,0.34); text-align: center; max-height: 92vh; overflow-y: auto; }
     .cert-3d-stage { perspective: 1000px; margin: 14px 0; }
     .cert-preview-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
-      border: 4px solid var(--brand); border-radius: 18px; padding: 18px 14px;
-      position: relative; transform-style: preserve-3d;
-      box-shadow: 0 20px 40px rgba(79, 70, 229, 0.22), inset 0 0 0 2px #fde68a;
-      animation: certFloat 4s ease-in-out infinite;
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff;
+      border: 4px solid #f59e0b; border-radius: 18px; padding: 18px 12px;
+      box-shadow: 0 20px 40px rgba(13, 148, 136, 0.3); animation: certFloat 4s ease-in-out infinite;
     }
-    @keyframes certFloat {
-      0%, 100% { transform: rotateY(-3deg) rotateX(2deg); }
-      50% { transform: rotateY(3deg) rotateX(-2deg); }
-    }
-    .gold-seal {
-      width: 50px; height: 50px; border-radius: 50%; margin: 6px auto 0;
-      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b, #b45309);
-      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.72rem;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.5);
-    }
+    @keyframes certFloat { 0%, 100% { transform: rotateY(-3deg) rotateX(2deg); } 50% { transform: rotateY(3deg) rotateX(-2deg); } }
+    .gold-seal { width: 52px; height: 52px; border-radius: 50%; margin: 8px auto 0; background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b, #b45309); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.68rem; }
 
-    .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 250;
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 250; white-space: nowrap; }
     .toast.show { opacity: 1; }
-
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .key-3d { min-width: 22px; height: 33px; font-size: 0.7rem; padding: 0 4px; }
-      .key-3d.space { min-width: 96px; }
-    }
   </style>
 </head>
 <body>
@@ -325,91 +313,91 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="index.html" class="brand">
-        <div class="logo-3d">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-        </div>
-        <div>Text<span>rofy</span></div>
-      </a>
+      <div class="brand-row">
+        <a href="index.html" class="brand">
+          <div class="logo-3d">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          </div>
+          <div>
+            Text<span>rofy</span>
+            <small>PRO 3D SUITE</small>
+          </div>
+        </a>
 
-      <div class="mode-switch">
-        <button class="switch-btn active" id="tab-typing" onclick="switchWorkspace('typing')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
-          Typing Academy
-        </button>
-        <button class="switch-btn" id="tab-studio" onclick="switchWorkspace('studio')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
-          Text Studio
-        </button>
+        <button class="btn-3d gold" id="ui-lang-btn" onclick="toggleUiLang()" style="padding:7px 12px; font-size:0.78rem;">🌐 हिंदी / EN</button>
       </div>
 
-      <nav class="nav-links">
-        <a href="typing-guide.html">Typing Guide</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy-policy.html">Privacy</a>
-      </nav>
+      <!-- 4 Dedicated Studios Switcher -->
+      <div class="mode-switch">
+        <button class="switch-btn active" data-sec="typing" onclick="switchSec('typing')">⌨️ <span data-i18n="navTyping">Typing</span></button>
+        <button class="switch-btn" data-sec="studio" onclick="switchSec('studio')">✨ <span data-i18n="navStudio">Text Studio</span></button>
+        <button class="switch-btn" data-sec="image" onclick="switchSec('image')">🖼️ <span data-i18n="navImage">Image & PDF</span></button>
+        <button class="switch-btn" data-sec="tools" onclick="switchSec('tools')">🧰 <span data-i18n="navTools">Daily Tools</span></button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- WORKSPACE 1: TYPING ACADEMY -->
-    <section id="ws-typing">
-      <!-- Learner Profile Bar -->
-      <div class="profile-bar">
-        <div class="profile-inputs">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <input type="text" id="learner-name" class="ctrl" placeholder="Your Full Name (for Certificate)" oninput="saveProfile()" style="min-width:190px; flex:1;" />
-          <input type="text" id="learner-goal" class="ctrl" placeholder="Goal / Batch (e.g. SSC, Office, Coding)" oninput="saveProfile()" style="min-width:170px; flex:1;" />
+    <!-- =========================================================
+         SECTION 1: TYPING ACADEMY
+         ========================================================= -->
+    <section id="sec-typing">
+      <div class="hero-profile">
+        <div class="prof-top">
+          <div class="prof-inputs">
+            <input type="text" id="learner-name" class="ctrl" data-ph="phName" placeholder="Your Full Name (for Certificate)" oninput="saveProfile()" />
+            <input type="text" id="learner-goal" class="ctrl" data-ph="phGoal" placeholder="Goal / Exam (e.g. SSC, Office)" oninput="saveProfile()" />
+          </div>
+          <div class="rank-badges">
+            <span class="chip-3d rank-pill">🏆 <span data-i18n="lblRank">Rank</span>: <b id="my-rank">#--</b> (<span id="my-tier">Beginner</span>)</span>
+            <span class="chip-3d">⚡ <span data-i18n="lblBest">Best</span>: <b id="best-wpm-badge">0</b> WPM</span>
+            <span class="chip-3d">✅ <span data-i18n="lblTasks">Tasks</span>: <b id="tasks-done-badge">0</b>/6</span>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <span class="badge-3d">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3 7h7l-5.5 4.5 2 7-6.5-4.5-6.5 4.5 2-7L2 9h7z"/></svg>
-            Best: <b id="best-wpm-badge">0</b> WPM
-          </span>
-          <span class="badge-3d">Completed: <b id="sessions-badge">0</b></span>
+
+        <div class="roadmap-wrap">
+          <div class="roadmap-head">
+            <span data-i18n="roadmapTitle">🎯 Zero-to-Hero Path (Complete 2+ Tasks for Ranked Certificate)</span>
+            <span id="task-target-lbl" style="color:var(--blue);"></span>
+          </div>
+          <div class="task-strip" id="task-strip"></div>
         </div>
       </div>
 
       <div class="card-3d">
         <div class="toolbar">
           <div class="pill-row" id="lang-pills">
-            <button class="pill-3d active" onclick="setLang('english', this)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
-              English
-            </button>
-            <button class="pill-3d" onclick="setLang('hindi', this)">हिंदी (Hindi)</button>
-            <button class="pill-3d" onclick="setLang('math', this)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
-              Math & Symbols
-            </button>
-            <button class="pill-3d" onclick="setLang('shortcuts', this)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-              Shortcuts
-            </button>
-            <button class="pill-3d" onclick="setLang('world', this)">All Languages</button>
+            <button class="pill-3d active" onclick="setLang('english', this)">English</button>
+            <button class="pill-3d" onclick="setLang('hindi', this)">हिंदी</button>
+            <button class="pill-3d" onclick="setLang('math', this)">Math & 123</button>
+            <button class="pill-3d" onclick="setLang('shortcuts', this)">Shortcuts</button>
+            <button class="pill-3d" onclick="setLang('world', this)" data-i18n="btnWorld">World</button>
+            <button class="pill-3d" onclick="toggleCustomPanel()">✍️ <span data-i18n="btnCustom">Your Text</span></button>
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select class="ctrl" id="level-select" onchange="loadLesson()">
-              <option value="easy">Easy (Beginner)</option>
-              <option value="medium">Medium (Sentences)</option>
-              <option value="hard">Hard (Pro Paragraph)</option>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <select class="ctrl ctrl-auto" id="level-select" onchange="loadLesson()">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
             </select>
-            <select class="ctrl" id="time-select" onchange="loadLesson()">
-              <option value="0">Lesson Mode</option>
-              <option value="60">1 Min Test</option>
-              <option value="180">3 Min Test</option>
-              <option value="300">5 Min Test</option>
+            <select class="ctrl ctrl-auto" id="time-select" onchange="loadLesson()">
+              <option value="0">Lesson</option>
+              <option value="60">1 Min</option>
+              <option value="180">3 Min</option>
+              <option value="300">5 Min</option>
             </select>
-            <button class="btn-3d" id="sfx-btn" onclick="toggleSfx()">🔊 Sound</button>
-            <button class="btn-3d primary" onclick="loadLesson()">↻ Reset</button>
+            <button class="btn-3d" id="strict-btn" onclick="toggleStrict()">🛡️ Strict: OFF</button>
+            <button class="btn-3d" id="bionic-btn" onclick="toggleBionic()">👁️ Focus: OFF</button>
+            <button class="btn-3d" onclick="adjustFont(-1)">A-</button>
+            <button class="btn-3d" onclick="adjustFont(1)">A+</button>
+            <button class="btn-3d" id="sfx-btn" onclick="toggleSfx()">🔊</button>
+            <button class="btn-3d primary" onclick="loadLesson()">↻ <span data-i18n="btnReset">Reset</span></button>
           </div>
         </div>
 
-        <!-- World / Custom Language Selector -->
-        <div id="world-bar" style="display:none; margin-bottom:12px; gap:8px; flex-wrap:wrap; align-items:center;">
-          <select class="ctrl" id="world-lang" onchange="loadLesson()">
+        <div id="world-bar" style="display:none; margin-bottom:12px;">
+          <select class="ctrl ctrl-auto" id="world-lang" onchange="loadLesson()">
             <option value="marathi">Marathi (मराठी)</option>
             <option value="bengali">Bengali (বাংলা)</option>
             <option value="tamil">Tamil (தமிழ்)</option>
@@ -418,18 +406,25 @@
             <option value="spanish">Spanish (Español)</option>
             <option value="french">French (Français)</option>
             <option value="german">German (Deutsch)</option>
-            <option value="custom">Paste Any Custom Text</option>
           </select>
-          <input type="text" class="ctrl" id="custom-text-in" placeholder="Paste text in any language..." style="flex:1; min-width:200px; display:none;" />
-          <button class="btn-3d primary" id="apply-custom-btn" style="display:none;" onclick="applyCustomText()">Apply Text</button>
+        </div>
+
+        <div class="custom-panel" id="custom-panel">
+          <label style="font-size:0.82rem; font-weight:800; color:var(--teal-d); display:block; margin-bottom:6px;" data-i18n="customLbl">
+            Paste or write any long text (Hindi, English, or any language) to practice typing it:
+          </label>
+          <textarea id="custom-text-in" class="ctrl" rows="3" style="margin-bottom:8px;" placeholder="Paste your article, story, or notes here..."></textarea>
+          <button class="btn-3d primary" onclick="applyCustomText()" data-i18n="btnStartCustom">▶ Start Typing This Text</button>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-3d"><b id="st-wpm">0</b><span>Net WPM</span></div>
-          <div class="stat-3d"><b id="st-acc">100%</b><span>Accuracy</span></div>
-          <div class="stat-3d"><b id="st-err">0</b><span>Mistakes</span></div>
-          <div class="stat-3d"><b id="st-time">00:00</b><span>Timer</span></div>
+          <div class="stat-3d"><b id="st-wpm">0</b><span data-i18n="stWpm">Net WPM</span></div>
+          <div class="stat-3d"><b id="st-cpm">0</b><span data-i18n="stCpm">CPM</span></div>
+          <div class="stat-3d"><b id="st-acc">100%</b><span data-i18n="stAcc">Accuracy</span></div>
+          <div class="stat-3d"><b id="st-time">00:00</b><span data-i18n="stTime">Timer</span></div>
         </div>
+
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
 
         <div class="viewport-3d" id="typing-viewport" onclick="focusTyping()">
           <textarea id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
@@ -437,151 +432,334 @@
         </div>
 
         <div class="shortcut-stage" id="shortcut-box">
-          <div style="font-size:0.88rem; color:var(--muted); font-weight:700;" id="sc-task">Task: Copy Selected Text</div>
+          <div style="font-size:0.86rem; color:var(--muted); font-weight:700;" id="sc-task">Task: Copy Selected Text</div>
           <div class="combo-3d" id="sc-combo">Ctrl + C</div>
-          <div style="font-size:0.84rem; color:var(--light);" id="sc-hint">Press on your physical keyboard or tap modifier + key below!</div>
+          <div style="font-size:0.82rem; color:var(--light);" id="sc-hint">Press on your keyboard or tap modifier + key below!</div>
         </div>
 
         <div class="finger-bar">
-          <span class="finger-chip" id="finger-hint">👆 Tap typing box to use Phone/PC keyboard</span>
-          <button class="pill-3d" onclick="toggleKeyboard()" id="kbd-toggle-btn">Hide 3D Keyboard</button>
+          <span class="finger-chip" id="finger-hint">👆 Tap box above to start typing</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="streak-chip">🔥 <span data-i18n="lblStreak">Streak</span>: <b id="streak-cnt">0</b></span>
+            <button class="pill-3d" onclick="toggleKeyboard()" id="kbd-toggle-btn">Hide 3D Keyboard</button>
+          </div>
         </div>
 
         <div class="kbd-3d" id="kbd-wrap"></div>
       </div>
+
+      <div class="card-3d">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <h3 style="font-size:1.08rem; font-weight:800;" data-i18n="lbTitle">🏆 Ranked Typing Leaderboard</h3>
+          <span style="font-size:0.78rem; color:var(--light);" data-i18n="lbSub">Beat Jeetu Maurya (75 WPM) to claim Rank #1!</span>
+        </div>
+        <div class="table-scroll">
+          <table class="lb-table" id="lb-table"></table>
+        </div>
+      </div>
     </section>
 
-    <!-- WORKSPACE 2: SMART TEXT STUDIO -->
-    <section id="ws-studio" style="display:none;">
+    <!-- =========================================================
+         SECTION 2: SMART TEXT STUDIO
+         ========================================================= -->
+    <section id="sec-studio" style="display:none;">
       <div class="card-3d">
-        <div class="pill-row" style="margin-bottom:16px;">
-          <button class="pill-3d active" onclick="openStudioTool('cleaner', this)">✨ AI Text Cleaner & Voice Pad</button>
-          <button class="pill-3d" onclick="openStudioTool('diff', this)">🔍 Diff Checker</button>
-          <button class="pill-3d" onclick="openStudioTool('card', this)">🖼 3D Quote Card Maker</button>
+        <div class="pill-row" style="margin-bottom:14px;">
+          <button class="pill-3d blue-act active" onclick="openStudioTool('cleaner', this)" data-i18n="stTool1">✨ Cleaner, Voice & Audio</button>
+          <button class="pill-3d blue-act" onclick="openStudioTool('fonts', this)" data-i18n="stTool2">🎨 Stylish Fonts</button>
+          <button class="pill-3d blue-act" onclick="openStudioTool('diff', this)" data-i18n="stTool3">🔍 Compare Text</button>
+          <button class="pill-3d blue-act" onclick="openStudioTool('card', this)" data-i18n="stTool4">🖼 Quote Card</button>
         </div>
 
         <div id="tool-cleaner">
           <div class="stats-grid">
-            <div class="stat-3d"><b id="tx-words">0</b><span>Words</span></div>
-            <div class="stat-3d"><b id="tx-chars">0</b><span>Characters</span></div>
-            <div class="stat-3d"><b id="tx-read">0s</b><span>Read Time</span></div>
-            <div class="stat-3d"><b id="tx-speak">0s</b><span>Speak Time</span></div>
+            <div class="stat-3d"><b id="tx-words">0</b><span data-i18n="lblWords">Words</span></div>
+            <div class="stat-3d"><b id="tx-chars">0</b><span data-i18n="lblChars">Characters</span></div>
+            <div class="stat-3d"><b id="tx-read">0s</b><span data-i18n="lblRead">Read Time</span></div>
+            <div class="stat-3d"><b id="tx-speak">0s</b><span data-i18n="lblSpeak">Speak Time</span></div>
           </div>
-          <textarea id="studio-text" class="ctrl" rows="7" style="width:100%; margin-bottom:12px;" placeholder="Paste ChatGPT/Gemini text, essays, or click Voice Type below to speak in Hindi or English..." oninput="analyzeText()"></textarea>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn-3d primary" onclick="cleanAiMarkdown()">✨ Clean AI Marks (** ##)</button>
-            <button class="btn-3d sky" id="voice-btn" onclick="toggleVoiceDictation()">🎤 Voice Type (EN/HI)</button>
-            <select id="voice-lang" class="ctrl" style="padding:7px 10px;">
-              <option value="en-IN">English (India)</option>
+          <textarea id="studio-text" class="ctrl" rows="6" style="margin-bottom:10px;" placeholder="Paste ChatGPT/Gemini text, essays, or speak using Voice Type..." oninput="analyzeText()"></textarea>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="text" id="fr-find" class="ctrl" placeholder="Find word..." style="flex:1 1 120px;" />
+            <input type="text" id="fr-rep" class="ctrl" placeholder="Replace with..." style="flex:1 1 120px;" />
+            <button class="btn-3d blue" onclick="findReplaceAll()" data-i18n="btnReplace">Replace All</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <button class="btn-3d primary" onclick="cleanAiMarkdown()" data-i18n="btnCleanAi">✨ Clean AI (** ##)</button>
+            <button class="btn-3d blue" id="voice-btn" onclick="toggleVoiceDictation()">🎤 <span data-i18n="btnVoice">Voice Type</span></button>
+            <button class="btn-3d violet" onclick="readAloudText()" data-i18n="btnReadAloud">🔊 Listen Aloud</button>
+            <select id="voice-lang" class="ctrl ctrl-auto" style="padding:7px 10px;">
               <option value="hi-IN">Hindi (हिंदी)</option>
+              <option value="en-IN">English (India)</option>
             </select>
             <button class="btn-3d" onclick="fixExtraSpaces()">Fix Spaces</button>
             <button class="btn-3d" onclick="removeDupLines()">Remove Duplicates</button>
             <button class="btn-3d" onclick="sortLines()">Sort A–Z</button>
             <button class="btn-3d" onclick="changeCase('title')">Title Case</button>
-            <button class="btn-3d emerald" onclick="copyStudioText()">📋 Copy</button>
-            <button class="btn-3d" onclick="downloadStudioTxt()">⬇ Save .TXT</button>
+            <button class="btn-3d" onclick="makeUrlSlug()">URL Slug</button>
+            <button class="btn-3d primary" onclick="copyStudioText()">📋 Copy</button>
+            <button class="btn-3d" onclick="downloadStudioTxt()">⬇ .TXT</button>
           </div>
+        </div>
+
+        <div id="tool-fonts" style="display:none;">
+          <input type="text" id="font-in" class="ctrl" style="margin-bottom:12px;" value="Textrofy Creator" placeholder="Type text for Instagram / WhatsApp Bio..." oninput="renderFancyFonts()" />
+          <div id="font-list"></div>
         </div>
 
         <div id="tool-diff" style="display:none;">
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
-              <label style="font-size:0.82rem; font-weight:700;">Original Draft</label>
-              <textarea id="diff-a" class="ctrl" rows="6" style="width:100%; margin-top:4px;" placeholder="Paste original text..."></textarea>
+              <label style="font-size:0.82rem; font-weight:700;">Original Text</label>
+              <textarea id="diff-a" class="ctrl" rows="5" style="margin-top:4px;"></textarea>
             </div>
             <div>
-              <label style="font-size:0.82rem; font-weight:700;">Edited Draft</label>
-              <textarea id="diff-b" class="ctrl" rows="6" style="width:100%; margin-top:4px;" placeholder="Paste modified text..."></textarea>
+              <label style="font-size:0.82rem; font-weight:700;">Updated Text</label>
+              <textarea id="diff-b" class="ctrl" rows="5" style="margin-top:4px;"></textarea>
             </div>
           </div>
-          <button class="btn-3d primary" onclick="runDiff()">Compare Differences</button>
-          <div id="diff-out" style="margin-top:12px; padding:14px; border-radius:14px; background:#f8fafc; border:1px solid #cbd5e1; display:none; line-height:1.7;"></div>
+          <button class="btn-3d blue" onclick="runDiff()">Compare Differences</button>
+          <div id="diff-out" style="margin-top:12px; padding:14px; border-radius:14px; background:#f8fafc; border:1px solid #cbd5e1; display:none; line-height:1.7; word-break:break-word;"></div>
         </div>
 
         <div id="tool-card" style="display:none;">
           <div class="grid-2">
             <div style="display:flex; flex-direction:column; gap:10px;">
-              <textarea id="qc-text" class="ctrl" rows="4" oninput="drawQuoteCard()">Master typing speed and transform your ideas into clean words every single day.</textarea>
+              <textarea id="qc-text" class="ctrl" rows="4" oninput="drawQuoteCard()">Consistency turns beginners into champions—one accurate keystroke at a time.</textarea>
               <input type="text" id="qc-author" class="ctrl" value="— Jeetu Maurya | Textrofy.info" oninput="drawQuoteCard()" />
               <select id="qc-theme" class="ctrl" onchange="drawQuoteCard()">
-                <option value="light">Pearl Light 3D</option>
-                <option value="indigo">Royal Indigo Gradient</option>
-                <option value="sunset">Warm Rose Pastel</option>
+                <option value="teal">Royal Emerald & Teal</option>
+                <option value="light">Pearl Ivory Clean</option>
+                <option value="blue">Ocean Sapphire</option>
                 <option value="slate">Executive Dark Slate</option>
               </select>
-              <button class="btn-3d primary" onclick="downloadQuoteCard()">⬇ Download HD Card (PNG)</button>
+              <button class="btn-3d blue" onclick="downloadQuoteCard()">⬇ Download HD Card (PNG)</button>
             </div>
             <div style="display:grid; place-items:center;">
-              <canvas id="qc-canvas" width="800" height="500" style="width:100%; max-width:440px; border-radius:18px; border:1px solid #cbd5e1; box-shadow:var(--shadow-3d);"></canvas>
+              <canvas id="qc-canvas" width="800" height="520" style="width:100%; max-width:440px; border-radius:16px; border:1px solid #cbd5e1; box-shadow:var(--shadow-3d);"></canvas>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Rich Long-Form SEO & Educational Content for Google AdSense Crawler -->
-    <article class="card-3d article-card">
-      <h2>Textrofy: Complete Multi-Language Typing Learning & Text Productivity Platform</h2>
-      <p>
-        <strong>Textrofy (textrofy.info)</strong>, founded by <strong>Jeetu Maurya</strong>, is built to solve two everyday digital challenges in one unified web workspace: helping learners build rapid, accurate typing skills across languages without expensive subscriptions, and giving writers, students, and office professionals fast tools to clean, compare, dictate, and format text directly in their browser.
-      </p>
+    <!-- =========================================================
+         SECTION 3: IMAGE & PDF STUDIO (FIXED ZERO-CLIPPING MOBILE LAYOUT)
+         ========================================================= -->
+    <section id="sec-image" style="display:none;">
+      <div class="card-3d">
+        <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:6px; color:var(--violet-d);" data-i18n="imgTitle">🖼️ Smart Image Compressor, Converter, PDF & Metadata Studio</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;" data-i18n="imgSub">
+          Compress any photo to exact KB/MB, convert PNG/JPG/WEBP, apply B&W document scan filter, export as PDF, edit Alt Text, and strip hidden AI/EXIF metadata locally.
+        </p>
 
-      <h3>1. Structured Multi-Language Typing Curriculum (Mobile & Desktop)</h3>
-      <p>
-        Most typing portals only support desktop QWERTY keyboards in English. Textrofy is engineered for modern learners using Android phones, iPhones, tablets, laptops, or external OTG physical keyboards. You can start from <strong>Easy (Home Row & Basic Characters)</strong>, progress to <strong>Medium (Daily Sentences & Matras)</strong>, and test yourself under real pressure in <strong>Hard & Timed Exam Modes</strong>.
-      </p>
-      <ul>
-        <li><strong>English Touch Typing:</strong> Learn proper finger placement with real-time finger guidance and smooth scrolling lines.</li>
-        <li><strong>Hindi Typing (हिंदी टाइपिंग):</strong> Practice Hindi vowels, consonants, matras, and government-exam style paragraphs smoothly.</li>
-        <li><strong>Numbers, Math & Data Entry:</strong> Sharpen speed on numerical keys, mathematical operators, percentages, and currency symbols.</li>
-        <li><strong>Interactive Shortcut Keys Lab:</strong> Master productivity combinations like <code>Ctrl+C</code>, <code>Ctrl+V</code>, <code>Ctrl+Z</code>, and <code>Ctrl+Shift+V</code> using either a physical keyboard or on-screen modifier buttons.</li>
-        <li><strong>Personal Certificates:</strong> Enter your full name and learning goal to earn a downloadable achievement certificate reflecting your genuine Net WPM and Accuracy.</li>
-      </ul>
+        <input type="file" id="img-file" accept="image/*" style="display:none;" onchange="handleImgUpload(event)" />
+        <div class="drop-zone" onclick="document.getElementById('img-file').click()">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" style="margin-bottom:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-weight:800; font-size:0.96rem; color:var(--violet-d);" data-i18n="imgUploadBtn">Tap to Upload Any Image (JPG, PNG, WEBP)</div>
+          <div style="font-size:0.78rem; color:var(--light); margin-top:4px;" id="img-orig-info">No image selected yet</div>
+        </div>
 
-      <h3>2. Smart Text Studio for Writers, Students & Creators</h3>
-      <p>
-        With one click on the top switcher, Textrofy transforms into a privacy-first writing workbench. Remove messy Markdown stars (<code>**</code>) and invisible AI watermarks copied from chatbots, dictate notes hands-free using Hindi or English voice typing, compare document drafts side-by-side with our Diff Checker, or export shareable quote cards.
-      </p>
-      <p>
-        Need deeper tips on posture, finger charts, and exam speed? Read our complete <a href="typing-guide.html" style="color:var(--brand); font-weight:700;">Touch Typing & Shortcuts Handbook</a>.
-      </p>
-    </article>
+        <div class="grid-2" id="img-workspace" style="display:none;">
+          <!-- Left: Controls -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="img-box-panel">
+              <label style="font-size:0.82rem; font-weight:800; display:block; margin-bottom:7px;" data-i18n="lblTargetSize">1. Target File Size (KB or MB)</label>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <input type="number" id="img-target-val" class="ctrl" value="50" min="5" style="flex:1 1 75px;" />
+                <select id="img-target-unit" class="ctrl" style="flex:0 0 74px;">
+                  <option value="KB">KB</option>
+                  <option value="MB">MB</option>
+                </select>
+                <button class="btn-3d violet" onclick="processImage()" style="flex:1 1 110px;" data-i18n="btnCompress">⚡ Compress</button>
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="pill-3d" onclick="setQuickTarget(20,'KB')">20 KB (Exam)</button>
+                <button class="pill-3d" onclick="setQuickTarget(50,'KB')">50 KB</button>
+                <button class="pill-3d" onclick="setQuickTarget(100,'KB')">100 KB</button>
+                <button class="pill-3d" onclick="setQuickTarget(1,'MB')">1 MB</option>
+              </div>
+            </div>
+
+            <div class="img-box-panel" style="display:flex; flex-direction:column; gap:8px;">
+              <label style="font-size:0.82rem; font-weight:800;" data-i18n="lblFmtRes">2. Format, Width & Scan Filter</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <select id="img-format" class="ctrl" onchange="processImage()">
+                  <option value="image/jpeg">JPG / JPEG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WEBP</option>
+                </select>
+                <select id="img-maxw" class="ctrl" onchange="processImage()">
+                  <option value="0">Original Size</option>
+                  <option value="1920">HD (1920px)</option>
+                  <option value="1280">1280px</option>
+                  <option value="800">800px</option>
+                  <option value="400">400px (Sign)</option>
+                </select>
+              </div>
+              <select id="img-filter" class="ctrl" onchange="processImage()">
+                <option value="none">Color: Original Photo</option>
+                <option value="grayscale(100%) contrast(135%)">B&W Document Scan (Crisp)</option>
+                <option value="contrast(115%) saturate(110%)">Enhanced Vivid Photo</option>
+              </select>
+            </div>
+
+            <div class="toggle-card">
+              <input type="checkbox" id="img-clean-ai" checked onchange="processImage()" style="margin-top:4px; transform:scale(1.2); flex-shrink:0;" />
+              <div style="min-width:0;">
+                <strong style="color:var(--violet-d);" data-i18n="lblAiClean">3. Strip AI/EXIF Metadata & Clean Pixel Headers</strong>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;" data-i18n="aiCleanDesc">
+                  Removes hidden EXIF, XMP, PNG workflow prompts, and software tags by re-rendering cleanly onto a fresh canvas.
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; margin-top:6px; font-weight:700; font-size:0.78rem;">
+                  <input type="checkbox" id="img-natural-grain" onchange="processImage()" />
+                  Add subtle natural camera grain
+                </label>
+              </div>
+            </div>
+
+            <div class="img-box-panel">
+              <label style="font-size:0.82rem; font-weight:800; display:block; margin-bottom:6px;" data-i18n="lblAltText">4. SEO Alt Text & Clean Filename</label>
+              <input type="text" id="img-alt-in" class="ctrl" style="margin-bottom:8px;" placeholder="Describe image (Alt Text)..." oninput="updateAltSnippet()" />
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="img-html-tag" class="ctrl" readonly style="flex:1 1 160px; font-size:0.76rem;" />
+                <button class="btn-3d" onclick="copyAltTag()">Copy Tag</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Preview & Downloads -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="stats-grid" style="margin-bottom:0;">
+              <div class="stat-3d"><b id="img-sz-orig">0 KB</b><span>Original</span></div>
+              <div class="stat-3d"><b id="img-sz-new" style="color:var(--violet);">0 KB</b><span id="img-saved">New Size</span></div>
+            </div>
+
+            <div class="img-preview-box">
+              <img id="img-preview-el" alt="Processed preview" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button class="btn-3d violet" onclick="downloadProcessedImg()">⬇ Save Image</button>
+              <button class="btn-3d primary" onclick="downloadImgAsPdf()">📄 Save PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: DAILY UTILITY & CREATOR TOOLS (4TH IDEA!)
+         ========================================================= -->
+    <section id="sec-tools" style="display:none;">
+      <div class="card-3d">
+        <div class="pill-row" style="margin-bottom:14px;">
+          <button class="pill-3d amber-act active" onclick="openDailyTool('qr', this)" data-i18n="dtQr">📱 QR Code Maker</button>
+          <button class="pill-3d amber-act" onclick="openDailyTool('pass', this)" data-i18n="dtPass">🔐 Password Maker</button>
+          <button class="pill-3d amber-act" onclick="openDailyTool('calc', this)" data-i18n="dtCalc">🧮 Age, % & EMI</button>
+        </div>
+
+        <!-- Daily Tool 1: Instant QR Code Generator -->
+        <div id="dt-qr">
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="font-size:1.1rem; font-weight:800;" data-i18n="qrHeading">Instant Free QR Code Generator</h3>
+              <p style="font-size:0.84rem; color:var(--muted);">Create scannable QR codes for your website URL, WhatsApp, or text notes with zero watermarks.</p>
+              <input type="text" id="qr-in" class="ctrl" value="https://textrofy.info" placeholder="Enter URL, phone number, or text..." oninput="makeQr()" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <select id="qr-color" class="ctrl" onchange="makeQr()">
+                  <option value="#0f172a">Black Classic</option>
+                  <option value="#0d9488">Royal Teal</option>
+                  <option value="#1d4ed8">Sapphire Blue</option>
+                  <option value="#6d28d9">Deep Violet</option>
+                </select>
+                <button class="btn-3d gold" onclick="downloadQr()">⬇ Download QR PNG</button>
+              </div>
+            </div>
+            <div style="display:grid; place-items:center; background:#f8fafc; border:1px solid var(--border); border-radius:18px; padding:18px;">
+              <canvas id="qr-canvas" style="border-radius:12px; background:#fff; padding:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08);"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Tool 2: Strong Password Generator -->
+        <div id="dt-pass" style="display:none;">
+          <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Strong Password & PIN Generator</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <input type="text" id="pw-out" class="ctrl" readonly style="flex:1 1 200px; font-family:monospace; font-size:1.05rem; letter-spacing:1px;" />
+            <button class="btn-3d gold" onclick="genPassword()">↻ Generate</button>
+            <button class="btn-3d primary" onclick="navigator.clipboard.writeText(document.getElementById('pw-out').value);showToast('Password Copied!')">📋 Copy</button>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:0.86rem; font-weight:700;">
+            <label>Length: <span id="pw-len-lbl">14</span> <input type="range" id="pw-len" min="6" max="32" value="14" oninput="document.getElementById('pw-len-lbl').textContent=this.value;genPassword();" /></label>
+            <label><input type="checkbox" id="pw-num" checked onchange="genPassword()" /> Numbers (0-9)</label>
+            <label><input type="checkbox" id="pw-sym" checked onchange="genPassword()" /> Symbols (!@#$)</label>
+          </div>
+        </div>
+
+        <!-- Daily Tool 3: 3-in-1 Smart Calculators -->
+        <div id="dt-calc" style="display:none;">
+          <div class="grid-2">
+            <div class="img-box-panel">
+              <h4 style="margin-bottom:8px;">🎂 Exact Age Calculator</h4>
+              <input type="date" id="dob-in" class="ctrl" onchange="calcAge()" style="margin-bottom:8px;" />
+              <div id="age-out" style="font-size:0.9rem; font-weight:700; color:var(--teal-d);">Select Date of Birth</div>
+            </div>
+            <div class="img-box-panel">
+              <h4 style="margin-bottom:8px;">💰 Percentage & Discount</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <input type="number" id="pct-amt" class="ctrl" placeholder="Amount (₹)" oninput="calcPct()" />
+                <input type="number" id="pct-rate" class="ctrl" placeholder="Percent (%)" oninput="calcPct()" />
+              </div>
+              <div id="pct-out" style="font-size:0.9rem; font-weight:700; color:var(--blue-d);">Enter amount & %</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rich Educational Content for Google Search & AdSense -->
+    <article class="card-3d article-card" id="seo-article"></article>
   </main>
 
+  <!-- Clean Footer with All Legal & Guide Pages -->
   <footer>
-    <div>© <span id="yr"></span> <strong>Textrofy</strong> (textrofy.info) • Founded by <strong>Jeetu Maurya</strong></div>
+    <div>© <span id="yr"></span> <strong>Textrofy</strong> (textrofy.info) • <span data-i18n="footerFounder">Founded by Jeetu Maurya</span></div>
     <div class="footer-links">
-      <a href="typing-guide.html">Typing Guide</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact & Support</a>
-      <a href="privacy-policy.html">Privacy, Terms & Disclaimer</a>
+      <a href="typing-guide.html" data-i18n="navGuide">Typing Guide</a>
+      <a href="about.html" data-i18n="navAbout">About Us</a>
+      <a href="contact.html" data-i18n="navContact">Contact & Support</a>
+      <a href="privacy-policy.html" data-i18n="navPrivacy">Privacy Policy & Terms</a>
     </div>
   </footer>
 
-  <!-- 3D Animated Certificate Result Modal -->
+  <!-- Result & Ranked 3D Certificate Modal -->
   <div class="modal-bg" id="res-modal" onclick="if(event.target===this) closeResModal()">
     <div class="modal-3d">
-      <h2 style="font-size:1.45rem; font-weight:800;">🎉 Practice Completed!</h2>
-      <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Your verified performance & 3D Certificate Preview:</p>
+      <h2 id="res-heading" style="font-size:1.35rem; font-weight:800;">🎉 Task Completed!</h2>
+      <p id="res-sub" style="color:var(--muted); font-size:0.86rem; margin-top:4px;"></p>
 
-      <div class="cert-3d-stage">
+      <div class="cert-3d-stage" id="cert-stage">
         <div class="cert-preview-card">
-          <div style="font-size:0.72rem; font-weight:800; color:var(--brand); letter-spacing:1px;">TEXTROFY ACADEMY • TEXTROFY.INFO</div>
-          <div style="font-size:1.25rem; font-weight:800; margin:4px 0;">Certificate of Achievement</div>
-          <div style="font-size:0.78rem; color:var(--light);">Awarded to</div>
-          <div id="pv-name" style="font-size:1.35rem; font-weight:800; color:var(--brand); margin:2px 0;">Learner</div>
-          <div id="pv-stats" style="font-size:0.85rem; font-weight:600; color:var(--ink);">0 WPM • 100% Accuracy</div>
-          <div id="pv-goal" style="font-size:0.74rem; color:var(--muted); margin-top:3px;"></div>
-          <div class="gold-seal">3D<br>VERIFIED</div>
+          <div style="font-size:0.7rem; font-weight:800; color:#5eead4; letter-spacing:1px;">TEXTROFY ACADEMY • TEXTROFY.INFO</div>
+          <div style="font-size:1.2rem; font-weight:800; margin:4px 0;">Ranked Achievement Certificate</div>
+          <div id="pv-rank-badge" style="display:inline-block; padding:3px 12px; border-radius:999px; background:#f59e0b; color:#0f172a; font-size:0.74rem; font-weight:800; margin-bottom:6px;">RANK #1 • DIAMOND</div>
+          <div id="pv-name" style="font-size:1.3rem; font-weight:800; color:#fff;">Learner</div>
+          <div id="pv-stats" style="font-size:0.84rem; font-weight:600; color:#99f6e4; margin-top:2px;">0 WPM • 100% Accuracy</div>
+          <div id="pv-goal" style="font-size:0.72rem; color:#cbd5e1; margin-top:3px;"></div>
+          <div class="gold-seal">RANK<br>SEAL</div>
         </div>
       </div>
 
-      <input type="text" id="cert-name-edit" class="ctrl" placeholder="Edit Name on Certificate..." oninput="syncModalName()" style="width:100%; margin-bottom:12px;" />
+      <div id="cert-lock-msg" style="display:none; background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:12px; border-radius:14px; font-size:0.85rem; font-weight:700; margin:12px 0;"></div>
+
+      <input type="text" id="cert-name-edit" class="ctrl" placeholder="Edit Name on Certificate..." oninput="syncModalName()" style="margin-bottom:12px;" />
 
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn-3d primary" onclick="downloadCert()">🏆 Download HD Certificate (PNG)</button>
-        <button class="btn-3d" onclick="closeResModal(); loadLesson();">↻ Practice Again</button>
+        <button class="btn-3d gold" id="dl-cert-btn" onclick="downloadCert()">🏆 Download Certificate</button>
+        <button class="btn-3d primary" onclick="closeResModal(); nextTaskStep();">➡ Next Task</button>
       </div>
     </div>
   </div>
@@ -590,690 +768,501 @@
 
   <script>
     /* ==========================================================
-       1. LIVE 3D LIGHT BACKGROUND (THREE.JS)
+       1. NATURAL BILINGUAL TRANSLATIONS (ENGLISH & CLEAN HINDI)
        ========================================================== */
-    (function initBg3D() {
-      const canvas = document.getElementById('bg-3d');
-      if (typeof THREE === 'undefined' || !canvas) return;
-      try {
-        const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-        r.setSize(window.innerWidth, window.innerHeight);
-        const s = new THREE.Scene();
-        const cam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-        cam.position.z = 16;
-        s.add(new THREE.AmbientLight(0xffffff, 0.9));
-        const d1 = new THREE.DirectionalLight(0x818cf8, 0.9); d1.position.set(8, 12, 10);
-        const d2 = new THREE.DirectionalLight(0x38bdf8, 0.8); d2.position.set(-8, -8, 8);
-        s.add(d1, d2);
+    let uiLang = 'en';
+    const I18N = {
+      en: {
+        navTyping:'Typing', navStudio:'Text Studio', navImage:'Image & PDF', navTools:'Daily Tools',
+        navGuide:'Typing Guide', navAbout:'About Us', navContact:'Contact & Support', navPrivacy:'Privacy Policy & Terms',
+        phName:'Your Full Name (for Certificate)', phGoal:'Goal / Exam (e.g. SSC, Office)',
+        lblRank:'Rank', lblBest:'Best', lblTasks:'Tasks', lblStreak:'Streak',
+        roadmapTitle:'🎯 Zero-to-Hero Path (Complete 2+ Tasks for Ranked Certificate)',
+        btnWorld:'World', btnCustom:'Your Text', btnReset:'Reset',
+        customLbl:'Paste or write any long text (Hindi, English, or any language) to practice typing it:',
+        btnStartCustom:'▶ Start Typing This Text',
+        stWpm:'Net WPM', stCpm:'CPM', stAcc:'Accuracy', stTime:'Timer',
+        lbTitle:'🏆 Ranked Typing Leaderboard', lbSub:'Beat Jeetu Maurya (75 WPM) to claim Rank #1!',
+        stTool1:'✨ Cleaner, Voice & Audio', stTool2:'🎨 Stylish Fonts', stTool3:'🔍 Compare Text', stTool4:'🖼 Quote Card',
+        lblWords:'Words', lblChars:'Characters', lblRead:'Read Time', lblSpeak:'Speak Time',
+        btnReplace:'Replace All', btnCleanAi:'✨ Clean AI (** ##)', btnVoice:'Voice Type', btnReadAloud:'🔊 Listen Aloud',
+        imgTitle:'🖼️ Smart Image Compressor, Converter, PDF & Metadata Studio',
+        imgSub:'Compress any photo to exact KB/MB, convert PNG/JPG/WEBP, apply B&W document scan filter, export as PDF, edit Alt Text, and strip hidden AI/EXIF metadata locally.',
+        imgUploadBtn:'Tap to Upload Any Image (JPG, PNG, WEBP)',
+        lblTargetSize:'1. Target File Size (KB or MB)', btnCompress:'⚡ Compress',
+        lblFmtRes:'2. Format, Width & Scan Filter',
+        lblAiClean:'3. Strip AI/EXIF Metadata & Clean Pixel Headers',
+        aiCleanDesc:'Removes hidden EXIF, XMP, PNG workflow prompts, and software tags by re-rendering cleanly onto a fresh canvas.',
+        lblAltText:'4. SEO Alt Text & Clean Filename',
+        dtQr:'📱 QR Code Maker', dtPass:'🔐 Password Maker', dtCalc:'🧮 Age, % & EMI',
+        qrHeading:'Instant Free QR Code Generator',
+        footerFounder:'Founded by Jeetu Maurya'
+      },
+      hi: {
+        navTyping:'टाइपिंग अभ्यास', navStudio:'लेखन टूल', navImage:'फोटो व PDF', navTools:'दैनिक टूल्स',
+        navGuide:'टाइपिंग गाइड', navAbout:'हमारे बारे में', navContact:'संपर्क एवं सहायता', navPrivacy:'गोपनीयता एवं नियम',
+        phName:'आपका पूरा नाम (प्रमाणपत्र हेतु)', phGoal:'लक्ष्य / परीक्षा (जैसे SSC, ऑफिस)',
+        lblRank:'रैंक', lblBest:'सर्वश्रेष्ठ', lblTasks:'चरण', lblStreak:'सही क्रम',
+        roadmapTitle:'🎯 शून्य से शिखर अभ्यास (प्रमाणपत्र हेतु कम से कम 2 चरण पूरे करें)',
+        btnWorld:'अन्य भाषाएं', btnCustom:'अपना लेख लिखें', btnReset:'नया अभ्यास',
+        customLbl:'अपना कोई भी लंबा निबंध, कहानी या नोट्स यहाँ पेस्ट करें और चलती लाइनों में टाइपिंग करें:',
+        btnStartCustom:'▶ इस लेख पर अभ्यास शुरू करें',
+        stWpm:'गति (WPM)', stCpm:'अक्षर/मिनट', stAcc:'शुद्धता', stTime:'समय',
+        lbTitle:'🏆 टाइपिंग रैंक तालिका', lbSub:'Rank #1 बनने के लिए Jeetu Maurya (75 WPM) से तेज़ टाइप करें!',
+        stTool1:'✨ लेख सुधार व आवाज टूल', stTool2:'🎨 आकर्षक फॉन्ट', stTool3:'🔍 दो लेखों की तुलना', stTool4:'🖼 सुविचार कार्ड',
+        lblWords:'शब्द', lblChars:'अक्षर', lblRead:'पढ़ने का समय', lblSpeak:'बोलने का समय',
+        btnReplace:'सभी बदलें', btnCleanAi:'✨ AI चिह्न हटाएं (** ##)', btnVoice:'बोलकर लिखें', btnReadAloud:'🔊 बोलकर सुनें',
+        imgTitle:'🖼️ स्मार्ट फोटो कंप्रेसर, फॉर्मेट कन्वर्टर, PDF व मेटाडेटा क्लीनर',
+        imgSub:'किसी भी फोटो को मनचाहे KB/MB में छोटा करें, PNG/JPG/WEBP बदलें, स्कैन फिल्टर लगाएं, सीधे PDF बनाएं, Alt Text जोड़ें और AI/EXIF पहचान मिटाएं।',
+        imgUploadBtn:'कोई भी फोटो चुनें (JPG, PNG, WEBP)',
+        lblTargetSize:'1. मनचाही फाइल साइज चुनें (KB या MB)', btnCompress:'⚡ साइज घटाएं',
+        lblFmtRes:'2. फॉर्मेट, चौड़ाई व स्कैन फिल्टर',
+        lblAiClean:'3. AI/EXIF मेटाडेटा हटाएं (स्वच्छ फोटो री-एनकोड)',
+        aiCleanDesc:'फोटो के अंदर छुपे कैमरा विवरण, AI सॉफ्टवेयर टैग व प्रॉम्प्ट की जानकारी को पूरी तरह मिटाकर ताज़ा फाइल बनाता है।',
+        lblAltText:'4. SEO Alt Text व नया फाइल नाम लिखें',
+        dtQr:'📱 QR कोड बनाएं', dtPass:'🔐 पासवर्ड बनाएं', dtCalc:'🧮 उम्र व % गणना',
+        qrHeading:'तुरंत मुफ्त QR कोड बनाएं',
+        footerFounder:'संस्थापक: जीतू मौर्य (Jeetu Maurya)'
+      }
+    };
 
-        const geos = [new THREE.TorusGeometry(1.4, 0.38, 16, 40), new THREE.IcosahedronGeometry(1.2, 0), new THREE.OctahedronGeometry(1.1, 0)];
-        const cols = [0xe0e7ff, 0xbae6fd, 0xdbeafe, 0xfce7f3];
-        const items = [];
-        for (let i = 0; i < 7; i++) {
-          const m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshPhongMaterial({ color: cols[i % cols.length], shininess: 85, transparent: true, opacity: 0.6 }));
-          m.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 12, -5 - Math.random() * 8);
-          m.userData = { rx: (Math.random() - 0.5) * 0.008, ry: (Math.random() - 0.5) * 0.008, o: Math.random() * 6 };
-          s.add(m); items.push(m);
-        }
-        window.addEventListener('resize', () => { cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); r.setSize(window.innerWidth, window.innerHeight); });
-        let t = 0;
-        (function loop() {
-          requestAnimationFrame(loop); t += 0.012;
-          items.forEach(m => { m.rotation.x += m.userData.rx; m.rotation.y += m.userData.ry; m.position.y += Math.sin(t + m.userData.o) * 0.005; });
-          r.render(s, cam);
-        })();
-      } catch (e) {}
-    })();
+    function toggleUiLang() {
+      uiLang = uiLang === 'en' ? 'hi' : 'en';
+      document.getElementById('ui-lang-btn').textContent = uiLang === 'en' ? '🌐 हिंदी / EN' : '🌐 English / हिं';
+      applyUiLang();
+    }
+    function applyUiLang() {
+      const d = I18N[uiLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k]) el.textContent = d[k]; });
+      document.querySelectorAll('[data-ph]').forEach(el => { const k = el.getAttribute('data-ph'); if (d[k]) el.placeholder = d[k]; });
+      renderSeoArticle(); renderRoadmap();
+    }
 
-    /* ==========================================================
-       2. CONFETTI CELEBRATION ENGINE
-       ========================================================== */
-    function launchConfetti() {
-      const c = document.getElementById('confetti-canvas');
-      const ctx = c.getContext('2d');
-      c.width = window.innerWidth; c.height = window.innerHeight;
-      const parts = Array.from({ length: 75 }, () => ({
-        x: Math.random() * c.width, y: -20 - Math.random() * 120,
-        vx: (Math.random() - 0.5) * 5, vy: Math.random() * 5 + 3,
-        size: Math.random() * 7 + 5,
-        color: ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e'][Math.floor(Math.random() * 5)],
-        rot: Math.random() * 6
-      }));
-      let frames = 0;
-      (function tick() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.rot += 0.1;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
-        });
-        if (++frames < 130) requestAnimationFrame(tick);
-        else ctx.clearRect(0, 0, c.width, c.height);
-      })();
+    function renderSeoArticle() {
+      const el = document.getElementById('seo-article');
+      if (uiLang === 'hi') {
+        el.innerHTML = `
+          <h2>Textrofy — बहुभाषी टाइपिंग प्रशिक्षण, लेखन टूल, फोटो-PDF व दैनिक उपयोगी केंद्र</h2>
+          <p><strong>Textrofy (textrofy.info)</strong> की स्थापना <strong>जीतू मौर्य (Jeetu Maurya)</strong> द्वारा की गई है। यहाँ बिना किसी शुल्क या खाते के 4 संपूर्ण डिजिटल केंद्र एक साथ उपलब्ध हैं:</p>
+          <ul>
+            <li><strong>टाइपिंग प्रशिक्षण केंद्र:</strong> मोबाइल और कंप्यूटर कीबोर्ड के लिए हिंदी, अंग्रेजी, गणित, शॉर्टकट कुंजियों व अन्य भाषाओं का क्रमिक अभ्यास, सख्त परीक्षा मोड और रैंक वाला 3D प्रमाणपत्र।</li>
+            <li><strong>स्मार्ट लेखन टूल:</strong> AI चिह्न हटाना, बोलकर लिखना, लिखा हुआ सुनना, आकर्षक फॉन्ट बनाना, दो लेखों में अंतर जाँचना और सुविचार कार्ड डाउनलोड करना।</li>
+            <li><strong>फोटो व PDF स्टूडियो:</strong> सरकारी परीक्षा के लिए 20KB/50KB फोटो कंप्रेस करना, PNG/JPG बदलना, PDF बनाना, स्कैन फिल्टर और AI/EXIF मेटाडेटा साफ करना।</li>
+            <li><strong>दैनिक उपयोगी टूल्स:</strong> मुफ्त QR कोड निर्माता, सुरक्षित पासवर्ड जनरेटर, और सटीक उम्र व प्रतिशत कैलकुलेटर।</li>
+          </ul>`;
+      } else {
+        el.innerHTML = `
+          <h2>Textrofy — All-in-One Typing Academy, Smart Text Studio, Image-to-PDF & Daily Utility Suite</h2>
+          <p>Founded by <strong>Jeetu Maurya</strong>, <strong>Textrofy (textrofy.info)</strong> brings four essential browser-based workspaces together with zero login walls and 100% local privacy:</p>
+          <ul>
+            <li><strong>Zero-to-Hero Typing Academy:</strong> Practice English, Hindi, Math, Keyboard Shortcuts, and World Languages on mobile or PC with Strict Exam Mode, Focus Mode, mechanical sound, and Ranked 3D Certificates.</li>
+            <li><strong>Smart Text Studio:</strong> Clean AI Markdown formatting, dictate via Voice Typing, listen with Read Aloud, generate stylish bio fonts, run Diff comparisons, and export Quote Cards.</li>
+            <li><strong>Image & PDF Studio:</strong> Compress photos to exact KB/MB exam targets, convert JPG/PNG/WEBP, apply B&W document scan filters, export crisp PDFs, edit SEO Alt Text, and strip embedded AI/EXIF metadata.</li>
+            <li><strong>Daily Utility Hub:</strong> Generate custom QR Codes, strong passwords, exact age calculations, and quick percentage math instantly.</li>
+          </ul>`;
+      }
+    }
+
+    function switchSec(sec) {
+      ['typing','studio','image','tools'].forEach(s => document.getElementById('sec-' + s).style.display = s === sec ? 'block' : 'none');
+      document.querySelectorAll('.switch-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+      if (sec === 'studio') { drawQuoteCard(); renderFancyFonts(); }
+      if (sec === 'tools') { makeQr(); genPassword(); }
     }
 
     /* ==========================================================
-       3. PROFILE, DASHBOARD STATS & LESSONS
+       2. 3D BACKGROUND & CONFETTI
        ========================================================== */
+    (function initBg3D() {
+      const c = document.getElementById('bg-3d'); if (typeof THREE === 'undefined' || !c) return;
+      try {
+        const r = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true });
+        r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); r.setSize(window.innerWidth, window.innerHeight);
+        const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100); cam.position.z = 16;
+        s.add(new THREE.AmbientLight(0xffffff, 0.92));
+        const d1 = new THREE.DirectionalLight(0x14b8a6, 0.8); d1.position.set(8,12,10);
+        const d2 = new THREE.DirectionalLight(0x7c3aed, 0.7); d2.position.set(-8,-8,8); s.add(d1, d2);
+        const geos = [new THREE.TorusGeometry(1.4,0.36,16,40), new THREE.IcosahedronGeometry(1.2,0), new THREE.OctahedronGeometry(1.1,0)];
+        const cols = [0xccfbf1,0xdbeafe,0xede9fe,0xfef3c7], items = [];
+        for (let i=0;i<7;i++){ const m=new THREE.Mesh(geos[i%3],new THREE.MeshPhongMaterial({color:cols[i%4],shininess:90,transparent:true,opacity:0.6})); m.position.set((Math.random()-0.5)*20,(Math.random()-0.5)*12,-5-Math.random()*8); m.userData={rx:(Math.random()-0.5)*0.008,ry:(Math.random()-0.5)*0.008,o:Math.random()*6}; s.add(m); items.push(m); }
+        window.addEventListener('resize',()=>{cam.aspect=window.innerWidth/window.innerHeight;cam.updateProjectionMatrix();r.setSize(window.innerWidth,window.innerHeight);});
+        let t=0; (function loop(){requestAnimationFrame(loop);t+=0.012;items.forEach(m=>{m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.position.y+=Math.sin(t+m.userData.o)*0.005;});r.render(s,cam);})();
+      } catch (e) {}
+    })();
+
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas'), ctx = c.getContext('2d'); c.width = window.innerWidth; c.height = window.innerHeight;
+      const parts = Array.from({length:75},()=>({x:Math.random()*c.width,y:-20-Math.random()*100,vx:(Math.random()-0.5)*5,vy:Math.random()*5+3,size:Math.random()*7+5,color:['#0d9488','#2563eb','#7c3aed','#f59e0b','#e11d48'][Math.floor(Math.random()*5)],rot:Math.random()*6}));
+      let f=0; (function tick(){ctx.clearRect(0,0,c.width,c.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=0.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);ctx.restore();});if(++f<120)requestAnimationFrame(tick);else ctx.clearRect(0,0,c.width,c.height);})();
+    }
+
+    /* ==========================================================
+       3. STUDIO 1: TYPING ACADEMY (RANK #1 JEETU MAURYA)
+       ========================================================== */
+    const TASKS = [
+      { id:'t1',en:'1. Home Row',hi:'1. मूल पंक्ति',lang:'english',level:'easy',minWpm:10,minAcc:80 },
+      { id:'t2',en:'2. Speed Words',hi:'2. वाक्य अभ्यास',lang:'english',level:'medium',minWpm:18,minAcc:85 },
+      { id:'t3',en:'3. Hindi Basics',hi:'3. हिंदी शुरुआत',lang:'hindi',level:'easy',minWpm:8,minAcc:80 },
+      { id:'t4',en:'4. Math & 123',hi:'4. गणित व अंक',lang:'math',level:'medium',minWpm:15,minAcc:85 },
+      { id:'t5',en:'5. Shortcuts Pro',hi:'5. शॉर्टकट कुंजियाँ',lang:'shortcuts',level:'easy',minWpm:12,minAcc:80 },
+      { id:'t6',en:'6. Hero Exam',hi:'6. मुख्य परीक्षा',lang:'english',level:'hard',minWpm:30,minAcc:90 }
+    ];
+    const BENCHMARKS = [
+      { name: 'Jeetu Maurya 👑', wpm: 75, acc: 99 },
+      { name: 'Aarav Sharma', wpm: 62, acc: 97 },
+      { name: 'Priya Verma', wpm: 48, acc: 94 },
+      { name: 'Rohan Patel', wpm: 34, acc: 91 }
+    ];
     const LESSONS = {
       english: {
-        easy: "asdf jkl; asdf jkl; dad sad lad ask fall flask; a fast cat sat on a mat; keep calm and build steady finger rhythm.",
-        medium: "Consistent daily practice builds natural muscle memory. Rest your fingers lightly on the home row keys and look at the moving line.",
-        hard: "Precision always beats reckless speed! When developing professional touch-typing habits in 2026, aim for 98% accuracy first; 70+ WPM follows naturally."
+        easy: "asdf jkl; asdf jkl; dad sad lad ask fall flask; a fast cat sat on a mat; calm focus builds strong muscle memory.",
+        medium: "Consistent daily practice builds natural typing flow. Keep your fingers lightly resting on the home row and trust the rhythm.",
+        hard: "Precision always beats reckless speed! Developing elite touch-typing habits requires 98% accuracy first; 75+ WPM follows naturally."
       },
       hindi: {
         easy: "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल व श ष स ह; घर चल, फल चख, सच कह, जल भर।",
         medium: "प्रतिदिन दस मिनट हिंदी टाइपिंग का अभ्यास करने से आपकी गति और शुद्धता दोनों में बहुत तेजी से सुधार होता है।",
-        hard: "भारत में सरकारी परीक्षाओं और डिजिटल कार्यालयों में हिंदी एवं अंग्रेजी दोनों भाषाओं में तेज़ और सटीक टाइपिंग कौशल का विशेष महत्व है; नियमित अभ्यास सफलता की कुंजी है।"
+        hard: "भारत में सरकारी परीक्षाओं और डिजिटल कार्यालयों में हिंदी एवं अंग्रेजी दोनों भाषाओं में तेज़ और सटीक टाइपिंग कौशल का विशेष महत्व है।"
       },
       math: {
-        easy: "1234 5678 90 10 25 48 73 96 100 250 500 1024 4096 8192 0123 4567 8900",
-        medium: "25 + 75 = 100; 144 / 12 = 12; 18 * 5 = 90; 500 - 125 = 375; (45 + 55) * 2 = 200; 15% of 800 = 120;",
-        hard: "E = mc^2; a^2 + b^2 = c^2; (3.14 * r^2) + [75% / 0.25] = {420.50}; $1,250.75 + Rs.4,999.00 = Total #100%;"
+        easy: "1234 5678 90 10 25 48 73 96 100 250 500 1024 4096 8192 0123 4567",
+        medium: "25 + 75 = 100; 144 / 12 = 12; 18 * 5 = 90; 500 - 125 = 375; 15% of 800 = 120;",
+        hard: "E = mc^2; a^2 + b^2 = c^2; (3.14 * r^2) + [75% / 0.25] = {420.50}; $1,250.75 + Rs.4,999.00 = #100%;"
       },
       world: {
         marathi: "दररोज दहा मिनिटे मराठी टायपिंगचा सराव केल्याने तुमचा वेग आणि अचूकता नक्कीच वाढते.",
         bengali: "প্রতিদিন দশ মিনিট বাংলা টাইপিং অনুশীলন করলে আপনার লেখার গতি ও নির্ভুলতা দ্রুত বৃদ্ধি পাবে।",
         tamil: "தினமும் பத்து நிமிடங்கள் தமிழ் தட்டச்சு பயிற்சி செய்தால் உங்கள் வேகமும் துல்லியமும் சிறப்பாக உயரும்.",
-        gujarati: "દરરોજ દસ મિનિટ ગુજરાતી ટાઇપિંગનો અભ્યાસ કરવાથી તમારી ઝડપ અને ચોકસાઈ ઝડપથી સુધરે છે.",
+        gujarati: "દરરોજ દસ મિનિટ ગુજરાતી ટાઇપિંગનો અભਿਆસ કરવાથી તમારી ઝડપ અને ચોકસાઈ ઝડપથી સુધરે છે.",
         punjabi: "ਰੋਜ਼ਾਨਾ ਦਸ ਮਿੰਟ ਪੰਜਾਬੀ ਟਾਈਪਿੰਗ ਦਾ ਅਭਿਆਸ ਕਰਨ ਨਾਲ ਤੁਹਾਡੀ ਗਤੀ ਅਤੇ ਸ਼ੁੱਧਤਾ ਵਿੱਚ ਤੇਜ਼ੀ ਨਾਲ ਸੁਧਾਰ ਹੁੰਦਾ ਹੈ।",
         spanish: "La practica diaria constante desarrolla memoria muscular natural para escribir rapido sin mirar el teclado.",
         french: "La pratique quotidienne permet d'ameliorer rapidement votre vitesse de frappe et votre precision sur clavier.",
         german: "Regelmaessiges Ueben verbessert Ihre Tippgeschwindigkeit und Genauigkeit auf jeder Tastatur spuerbar."
       }
     };
-
     const SHORTCUTS = {
-      easy: [
-        { task: 'Copy Selected Text', combo: 'Ctrl + C', ctrl: true, shift: false, alt: false, key: 'c' },
-        { task: 'Paste Copied Text', combo: 'Ctrl + V', ctrl: true, shift: false, alt: false, key: 'v' },
-        { task: 'Undo Last Action', combo: 'Ctrl + Z', ctrl: true, shift: false, alt: false, key: 'z' },
-        { task: 'Select All Text', combo: 'Ctrl + A', ctrl: true, shift: false, alt: false, key: 'a' },
-        { task: 'Save Document', combo: 'Ctrl + S', ctrl: true, shift: false, alt: false, key: 's' }
-      ],
-      medium: [
-        { task: 'Cut Selected Text', combo: 'Ctrl + X', ctrl: true, shift: false, alt: false, key: 'x' },
-        { task: 'Make Text Bold', combo: 'Ctrl + B', ctrl: true, shift: false, alt: false, key: 'b' },
-        { task: 'Make Text Italic', combo: 'Ctrl + I', ctrl: true, shift: false, alt: false, key: 'i' },
-        { task: 'Find Word on Page', combo: 'Ctrl + F', ctrl: true, shift: false, alt: false, key: 'f' },
-        { task: 'Redo Action', combo: 'Ctrl + Y', ctrl: true, shift: false, alt: false, key: 'y' }
-      ],
-      hard: [
-        { task: 'Paste Plain Text', combo: 'Ctrl + Shift + V', ctrl: true, shift: true, alt: false, key: 'v' },
-        { task: 'Reopen Closed Tab', combo: 'Ctrl + Shift + T', ctrl: true, shift: true, alt: false, key: 't' },
-        { task: 'New Incognito Window', combo: 'Ctrl + Shift + N', ctrl: true, shift: true, alt: false, key: 'n' },
-        { task: 'Find & Replace', combo: 'Ctrl + H', ctrl: true, shift: false, alt: false, key: 'h' },
-        { task: 'Print Document', combo: 'Ctrl + P', ctrl: true, shift: false, alt: false, key: 'p' }
-      ]
+      easy:[{task:'Copy Selected',combo:'Ctrl + C',ctrl:true,shift:false,alt:false,key:'c'},{task:'Paste Text',combo:'Ctrl + V',ctrl:true,shift:false,alt:false,key:'v'},{task:'Undo Action',combo:'Ctrl + Z',ctrl:true,shift:false,alt:false,key:'z'},{task:'Select All',combo:'Ctrl + A',ctrl:true,shift:false,alt:false,key:'a'},{task:'Save File',combo:'Ctrl + S',ctrl:true,shift:false,alt:false,key:'s'}],
+      medium:[{task:'Cut Text',combo:'Ctrl + X',ctrl:true,shift:false,alt:false,key:'x'},{task:'Bold Text',combo:'Ctrl + B',ctrl:true,shift:false,alt:false,key:'b'},{task:'Italic Text',combo:'Ctrl + I',ctrl:true,shift:false,alt:false,key:'i'},{task:'Find Word',combo:'Ctrl + F',ctrl:true,shift:false,alt:false,key:'f'},{task:'Redo Action',combo:'Ctrl + Y',ctrl:true,shift:false,alt:false,key:'y'}],
+      hard:[{task:'Paste Plain',combo:'Ctrl + Shift + V',ctrl:true,shift:true,alt:false,key:'v'},{task:'Reopen Tab',combo:'Ctrl + Shift + T',ctrl:true,shift:true,alt:false,key:'t'},{task:'Incognito',combo:'Ctrl + Shift + N',ctrl:true,shift:true,alt:false,key:'n'},{task:'Replace',combo:'Ctrl + H',ctrl:true,shift:false,alt:false,key:'h'},{task:'Print',combo:'Ctrl + P',ctrl:true,shift:false,alt:false,key:'p'}]
     };
+    const FINGER_MAP = { q:'Left Pinky',a:'Left Pinky',z:'Left Pinky','1':'Left Pinky',w:'Left Ring',s:'Left Ring',x:'Left Ring','2':'Left Ring',e:'Left Middle',d:'Left Middle',c:'Left Middle','3':'Left Middle',r:'Left Index',f:'Left Index',v:'Left Index',t:'Left Index',g:'Left Index',b:'Left Index','4':'Left Index','5':'Left Index',y:'Right Index',h:'Right Index',n:'Right Index',u:'Right Index',j:'Right Index',m:'Right Index','6':'Right Index','7':'Right Index',i:'Right Middle',k:'Right Middle',',':'Right Middle','8':'Right Middle',o:'Right Ring',l:'Right Ring','.':'Right Ring','9':'Right Ring',p:'Right Pinky',';':'Right Pinky','0':'Right Pinky',' ':'Thumb (Spacebar)' };
 
-    const FINGER_MAP = {
-      q:'Left Pinky', a:'Left Pinky', z:'Left Pinky', '1':'Left Pinky',
-      w:'Left Ring', s:'Left Ring', x:'Left Ring', '2':'Left Ring',
-      e:'Left Middle', d:'Left Middle', c:'Left Middle', '3':'Left Middle',
-      r:'Left Index', f:'Left Index', v:'Left Index', t:'Left Index', g:'Left Index', b:'Left Index', '4':'Left Index', '5':'Left Index',
-      y:'Right Index', h:'Right Index', n:'Right Index', u:'Right Index', j:'Right Index', m:'Right Index', '6':'Right Index', '7':'Right Index',
-      i:'Right Middle', k:'Right Middle', ',':'Right Middle', '8':'Right Middle',
-      o:'Right Ring', l:'Right Ring', '.':'Right Ring', '9':'Right Ring',
-      p:'Right Pinky', ';':'Right Pinky', '0':'Right Pinky', ' ':'Thumb (Spacebar)'
-    };
+    let activeTaskId='t1', curLang='english', targetChars=[], targetText='', startTime=null, timerInt=null, finished=false, streak=0;
+    let scIdx=0, scScore=0, scErr=0, modState={ctrl:false,shift:false,alt:false}, kbdVisible=true, strictMode=false, bionicMode=false, fontPx=19;
+    let lastResult={wpm:0,acc:100,rank:1}, sfxOn=true, actx=null, prevVal='';
+    const inputEl=document.getElementById('typing-input'), streamEl=document.getElementById('typing-stream'), viewportEl=document.getElementById('typing-viewport');
+
+    function getDoneTasks(){try{return JSON.parse(localStorage.getItem('trf2_tasks')||'[]');}catch(e){return [];}}
+    function saveDoneTask(id){const l=getDoneTasks();if(!l.includes(id)){l.push(id);try{localStorage.setItem('trf2_tasks',JSON.stringify(l));}catch(e){}}}
+    function getRankInfo(w){return w>=70?'Diamond Master':w>=45?'Gold Pro':w>=25?'Silver Striker':'Bronze Learner';}
+
+    function renderLeaderboard(bw, ba) {
+      const myName = (document.getElementById('learner-name').value.trim() || 'You (Learner)') + ' ★';
+      const rows = [...BENCHMARKS];
+      if (bw > 0) rows.push({ name: myName, wpm: bw, acc: ba, isYou: true });
+      rows.sort((a,b) => (b.wpm - a.wpm) || (b.acc - a.acc));
+      const rank = rows.findIndex(r => r.isYou) + 1;
+      document.getElementById('my-rank').textContent = rank > 0 ? `#${rank}` : '#--';
+      document.getElementById('my-tier').textContent = getRankInfo(bw);
+      document.getElementById('lb-table').innerHTML = `<tr><th>Rank</th><th>Typist</th><th>WPM</th><th>Acc</th><th>Tier</th></tr>` +
+        rows.map((r,i)=>`<tr class="${r.isYou?'lb-you':''}"><td><strong>#${i+1}</strong></td><td>${r.name}</td><td><strong>${r.wpm}</strong></td><td>${r.acc}%</td><td>${getRankInfo(r.wpm)}</td></tr>`).join('');
+      return rank || 5;
+    }
+
+    function renderRoadmap() {
+      const done = getDoneTasks(); document.getElementById('tasks-done-badge').textContent = done.length;
+      const strip = document.getElementById('task-strip'); strip.innerHTML = '';
+      TASKS.forEach(tk => {
+        const b = document.createElement('button');
+        b.className = 'task-pill'+(done.includes(tk.id)?' done':'')+(activeTaskId===tk.id?' active':'');
+        b.textContent = (done.includes(tk.id)?'✓ ':'')+(uiLang==='hi'?tk.hi:tk.en);
+        b.onclick = () => selectTask(tk.id); strip.appendChild(b);
+      });
+      const cur = TASKS.find(x => x.id === activeTaskId);
+      if (cur) document.getElementById('task-target-lbl').textContent = `Target: ${cur.minWpm}+ WPM • ${cur.minAcc}% Acc`;
+    }
+
+    function selectTask(id) {
+      const tk = TASKS.find(x => x.id === id); if (!tk) return;
+      activeTaskId = tk.id; document.getElementById('level-select').value = tk.level; curLang = tk.lang;
+      document.querySelectorAll('#lang-pills .pill-3d').forEach(p => p.classList.toggle('active', p.textContent.toLowerCase().includes(tk.lang==='hindi'?'हिंदी':tk.lang)));
+      document.getElementById('world-bar').style.display = 'none'; document.getElementById('custom-panel').classList.remove('show');
+      renderRoadmap(); loadLesson();
+    }
+    function nextTaskStep() { const idx = TASKS.findIndex(x=>x.id===activeTaskId); selectTask(TASKS[(idx+1)%TASKS.length].id); }
 
     function loadProfile() {
       try {
-        document.getElementById('learner-name').value = localStorage.getItem('trf_name') || '';
-        document.getElementById('learner-goal').value = localStorage.getItem('trf_goal') || '';
-        document.getElementById('best-wpm-badge').textContent = localStorage.getItem('trf_best') || '0';
-        document.getElementById('sessions-badge').textContent = localStorage.getItem('trf_done') || '0';
-      } catch (e) {}
+        document.getElementById('learner-name').value = localStorage.getItem('trf_name')||'';
+        document.getElementById('learner-goal').value = localStorage.getItem('trf_goal')||'';
+        const bw=parseInt(localStorage.getItem('trf_best')||'0',10), ba=parseInt(localStorage.getItem('trf_best_acc')||'100',10);
+        document.getElementById('best-wpm-badge').textContent = bw; renderLeaderboard(bw, ba);
+      } catch(e){}
     }
-
     function saveProfile() {
       try {
-        localStorage.setItem('trf_name', document.getElementById('learner-name').value);
-        localStorage.setItem('trf_goal', document.getElementById('learner-goal').value);
-      } catch (e) {}
+        localStorage.setItem('trf_name',document.getElementById('learner-name').value);
+        localStorage.setItem('trf_goal',document.getElementById('learner-goal').value);
+        renderLeaderboard(parseInt(localStorage.getItem('trf_best')||'0',10), parseInt(localStorage.getItem('trf_best_acc')||'100',10));
+      } catch(e){}
     }
 
-    function recordCompletion(wpm) {
-      try {
-        const prevBest = parseInt(localStorage.getItem('trf_best') || '0', 10);
-        const done = parseInt(localStorage.getItem('trf_done') || '0', 10) + 1;
-        if (wpm > prevBest) localStorage.setItem('trf_best', String(wpm));
-        localStorage.setItem('trf_done', String(done));
-        loadProfile();
-      } catch (e) {}
-    }
-
-    /* ==========================================================
-       4. SOUND, NAVIGATION & TYPING ENGINE
-       ========================================================== */
-    let sfxOn = true, actx = null;
-    function beep(ok) {
+    function playMech(type) {
       if (!sfxOn) return;
       try {
         if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-        if (actx.state === 'suspended') actx.resume();
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.connect(g); g.connect(actx.destination);
-        o.type = ok ? 'sine' : 'sawtooth';
-        o.frequency.value = ok ? 640 : 170;
-        g.gain.setValueAtTime(0.05, actx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.05);
-        o.start(); o.stop(actx.currentTime + 0.05);
-      } catch (e) {}
+        if (actx.state==='suspended') actx.resume();
+        const now=actx.currentTime, o=actx.createOscillator(), g=actx.createGain(); o.connect(g); g.connect(actx.destination);
+        if (type==='key') { o.type='triangle'; o.frequency.setValueAtTime(240,now); o.frequency.exponentialRampToValueAtTime(95,now+0.035); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.04); o.start(now); o.stop(now+0.04); }
+        else if (type==='err') { o.type='sawtooth'; o.frequency.setValueAtTime(150,now); o.frequency.exponentialRampToValueAtTime(80,now+0.09); g.gain.setValueAtTime(0.06,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.09); o.start(now); o.stop(now+0.09); }
+        else { [523,659,784,1046].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);oo.type='sine';oo.frequency.value=f;gg.gain.setValueAtTime(0.07,now+i*0.08);gg.gain.exponentialRampToValueAtTime(0.001,now+i*0.08+0.2);oo.start(now+i*0.08);oo.stop(now+i*0.08+0.2);}); }
+      } catch(e){}
     }
-    function toggleSfx() {
-      sfxOn = !sfxOn;
-      document.getElementById('sfx-btn').textContent = sfxOn ? '🔊 Sound' : '🔇 Muted';
-    }
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2200);
-    }
-    function switchWorkspace(ws) {
-      document.getElementById('ws-typing').style.display = ws === 'typing' ? 'block' : 'none';
-      document.getElementById('ws-studio').style.display = ws === 'studio' ? 'block' : 'none';
-      document.getElementById('tab-typing').classList.toggle('active', ws === 'typing');
-      document.getElementById('tab-studio').classList.toggle('active', ws === 'studio');
-      if (ws === 'studio') drawQuoteCard();
-    }
-
-    let curLang = 'english', targetChars = [], targetText = '';
-    let startTime = null, timerInt = null, finished = false;
-    let scIdx = 0, scScore = 0, scErr = 0, modState = { ctrl: false, shift: false, alt: false };
-    let kbdVisible = true, lastResult = { wpm: 0, acc: 100 };
-
-    const inputEl = document.getElementById('typing-input');
-    const streamEl = document.getElementById('typing-stream');
-    const viewportEl = document.getElementById('typing-viewport');
+    function toggleSfx(){ sfxOn=!sfxOn; document.getElementById('sfx-btn').textContent=sfxOn?'🔊':'🔇'; }
+    function toggleStrict(){ strictMode=!strictMode; document.getElementById('strict-btn').textContent=strictMode?'🛡️ Strict: ON':'🛡️ Strict: OFF'; showToast(strictMode?'Strict Exam Mode: Backspace Locked!':'Strict Mode OFF'); }
+    function toggleBionic(){ bionicMode=!bionicMode; document.getElementById('bionic-btn').textContent=bionicMode?'👁️ Focus: ON':'👁️ Focus: OFF'; initTypingSession(); }
+    function adjustFont(d){ fontPx=Math.max(15,Math.min(28,fontPx+d*2)); streamEl.style.fontSize=fontPx+'px'; }
+    function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),2200); }
 
     function setLang(lang, btn) {
-      curLang = lang;
-      document.querySelectorAll('#lang-pills .pill-3d').forEach(p => p.classList.remove('active'));
+      curLang = lang; document.querySelectorAll('#lang-pills .pill-3d').forEach(p=>p.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      document.getElementById('world-bar').style.display = lang === 'world' ? 'flex' : 'none';
+      document.getElementById('world-bar').style.display = lang==='world'?'block':'none';
+      document.getElementById('custom-panel').classList.remove('show');
       loadLesson();
     }
-
-    function applyCustomText() {
-      const val = document.getElementById('custom-text-in').value.trim();
-      if (val.length < 5) return showToast('Enter at least 5 characters!');
-      targetText = val;
-      initTypingSession();
-    }
+    function toggleCustomPanel(){ const p=document.getElementById('custom-panel'); p.classList.toggle('show'); if(p.classList.contains('show'))document.getElementById('custom-text-in').focus(); }
+    function applyCustomText(){ const v=document.getElementById('custom-text-in').value.trim(); if(v.length<5)return showToast('Enter at least 5 chars!'); curLang='custom'; targetText=v; initTypingSession(); focusTyping(); }
 
     function loadLesson() {
-      clearInterval(timerInt);
-      startTime = null; finished = false;
-      modState = { ctrl: false, shift: false, alt: false };
-
-      if (curLang === 'shortcuts') {
-        viewportEl.style.display = 'none';
-        document.getElementById('shortcut-box').classList.add('show');
-        scIdx = 0; scScore = 0; scErr = 0;
-        renderShortcutStep();
-        renderKeyboard('shortcuts');
-        updateStats(0, 100, 0, 0);
-        document.getElementById('finger-hint').textContent = '⌨️ Tap Ctrl/Shift/Alt + Key (or press on PC keyboard)';
-        return;
+      clearInterval(timerInt); startTime=null; finished=false; streak=0; prevVal=''; document.getElementById('streak-cnt').textContent='0';
+      document.getElementById('prog-fill').style.width='0%'; modState={ctrl:false,shift:false,alt:false};
+      if (curLang==='shortcuts') {
+        viewportEl.style.display='none'; document.getElementById('shortcut-box').classList.add('show');
+        scIdx=0; scScore=0; scErr=0; renderShortcutStep(); renderKeyboard('shortcuts'); updateStats(0,0,100,0); return;
       }
-
-      viewportEl.style.display = 'block';
-      document.getElementById('shortcut-box').classList.remove('show');
-      const lvl = document.getElementById('level-select').value;
-
-      if (curLang === 'world') {
-        const wl = document.getElementById('world-lang').value;
-        const isCust = wl === 'custom';
-        document.getElementById('custom-text-in').style.display = isCust ? 'block' : 'none';
-        document.getElementById('apply-custom-btn').style.display = isCust ? 'inline-flex' : 'none';
-        targetText = isCust ? (document.getElementById('custom-text-in').value.trim() || LESSONS.english.easy) : LESSONS.world[wl];
-      } else {
-        targetText = LESSONS[curLang][lvl];
-      }
+      viewportEl.style.display='block'; document.getElementById('shortcut-box').classList.remove('show');
+      const lvl=document.getElementById('level-select').value;
+      if (curLang==='custom') { const v=document.getElementById('custom-text-in').value.trim(); targetText=v.length>=5?v:LESSONS.english.medium; }
+      else if (curLang==='world') targetText=LESSONS.world[document.getElementById('world-lang').value];
+      else targetText=LESSONS[curLang][lvl];
       initTypingSession();
     }
 
     function initTypingSession() {
-      targetChars = Array.from(targetText);
-      inputEl.value = '';
-      streamEl.innerHTML = '';
-      viewportEl.scrollTop = 0;
-
-      let wordDiv = document.createElement('span');
-      wordDiv.className = 'word-unit';
+      targetChars = Array.from(targetText); inputEl.value=''; prevVal=''; streamEl.innerHTML=''; viewportEl.scrollTop=0;
+      let wDiv = document.createElement('span'); wDiv.className='word-unit'; let wordCharIdx = 0;
       targetChars.forEach((ch, idx) => {
         if (ch === ' ') {
-          streamEl.appendChild(wordDiv);
-          const sp = document.createElement('span');
-          sp.className = 'ch'; sp.dataset.i = idx; sp.innerHTML = '&nbsp;';
-          streamEl.appendChild(sp);
-          wordDiv = document.createElement('span');
-          wordDiv.className = 'word-unit';
+          streamEl.appendChild(wDiv);
+          const sp = document.createElement('span'); sp.className='ch'; sp.dataset.i=idx; sp.innerHTML='&nbsp;';
+          streamEl.appendChild(sp); wDiv=document.createElement('span'); wDiv.className='word-unit'; wordCharIdx=0;
         } else {
-          const sp = document.createElement('span');
-          sp.className = 'ch'; sp.dataset.i = idx; sp.textContent = ch;
-          wordDiv.appendChild(sp);
+          const sp = document.createElement('span'); sp.className='ch'+(bionicMode && wordCharIdx<2?' bionic-b':'');
+          sp.dataset.i=idx; sp.textContent=ch; wDiv.appendChild(sp); wordCharIdx++;
         }
       });
-      if (wordDiv.childNodes.length) streamEl.appendChild(wordDiv);
-
-      const first = streamEl.querySelector('.ch[data-i="0"]');
-      if (first) first.classList.add('cur');
-
-      const tLimit = parseInt(document.getElementById('time-select').value, 10);
-      updateStats(0, 100, 0, tLimit);
-      renderKeyboard(curLang);
-      highlightNextKey(targetChars[0]);
+      if (wDiv.childNodes.length) streamEl.appendChild(wDiv);
+      const first = streamEl.querySelector('.ch[data-i="0"]'); if (first) first.classList.add('cur');
+      updateStats(0,0,100,parseInt(document.getElementById('time-select').value,10));
+      renderKeyboard(curLang); highlightNextKey(targetChars[0]);
     }
 
-    function focusTyping() {
-      if (curLang === 'shortcuts') return;
-      inputEl.focus();
-      viewportEl.classList.add('focused');
-    }
-
-    inputEl.addEventListener('blur', () => viewportEl.classList.remove('focused'));
-    inputEl.addEventListener('input', handleTextInput);
+    function focusTyping(){ if(curLang!=='shortcuts'){ inputEl.focus(); viewportEl.classList.add('focused'); } }
+    inputEl.addEventListener('blur', ()=>viewportEl.classList.remove('focused'));
+    inputEl.addEventListener('keydown', e=>{ if(strictMode && e.key==='Backspace'){ e.preventDefault(); showToast('Strict Mode: Backspace Locked!'); } });
+    inputEl.addEventListener('input', ()=>{ if(strictMode && inputEl.value.length<prevVal.length){ inputEl.value=prevVal; return; } prevVal=inputEl.value; handleTextInput(); });
 
     function handleTextInput() {
-      if (finished || curLang === 'shortcuts') return;
-      if (!startTime && inputEl.value.length > 0) startTimer();
-
-      const typed = Array.from(inputEl.value);
-      const spans = streamEl.querySelectorAll('.ch');
-      let errs = 0, correct = 0;
-
-      spans.forEach((sp, idx) => {
-        sp.classList.remove('ok', 'err', 'cur');
-        if (idx < typed.length) {
-          if (typed[idx] === targetChars[idx]) { sp.classList.add('ok'); correct++; }
-          else { sp.classList.add('err'); errs++; }
-        } else if (idx === typed.length) {
-          sp.classList.add('cur');
-        }
-      });
-
-      if (typed.length > 0) {
-        const lastIdx = typed.length - 1;
-        beep(typed[lastIdx] === targetChars[lastIdx]);
-      }
-
-      const curSpan = streamEl.querySelector('.ch.cur');
-      if (curSpan) {
-        viewportEl.scrollTop = Math.max(0, curSpan.offsetTop - viewportEl.clientHeight / 2 + 18);
-        highlightNextKey(targetChars[typed.length]);
-      }
-
-      const elapsedSec = startTime ? Math.max((Date.now() - startTime) / 1000, 2) : 2;
-      const netWpm = Math.max(0, Math.round((correct / 5) / (elapsedSec / 60)));
-      const acc = typed.length ? Math.max(0, Math.round((correct / typed.length) * 100)) : 100;
-
-      document.getElementById('st-wpm').textContent = netWpm;
-      document.getElementById('st-acc').textContent = acc + '%';
-      document.getElementById('st-err').textContent = errs;
-
-      if (typed.length >= targetChars.length) {
-        finishSession(netWpm, acc);
-      }
+      if (finished || curLang==='shortcuts') return;
+      if (!startTime && inputEl.value.length>0) startTimer();
+      const typed=Array.from(inputEl.value), spans=streamEl.querySelectorAll('.ch'); let correct=0;
+      spans.forEach((sp,idx)=>{ sp.classList.remove('ok','err','cur'); if(idx<typed.length){if(typed[idx]===targetChars[idx]){sp.classList.add('ok');correct++;}else sp.classList.add('err');} else if(idx===typed.length)sp.classList.add('cur'); });
+      if (typed.length>0){ const ok=typed[typed.length-1]===targetChars[typed.length-1]; playMech(ok?'key':'err'); streak=ok?streak+1:0; document.getElementById('streak-cnt').textContent=streak; }
+      const curSpan=streamEl.querySelector('.ch.cur');
+      if (curSpan){ viewportEl.scrollTop=Math.max(0,curSpan.offsetTop-viewportEl.clientHeight/2+18); highlightNextKey(targetChars[typed.length]); }
+      document.getElementById('prog-fill').style.width=Math.min(100,Math.round((typed.length/targetChars.length)*100))+'%';
+      const sec=startTime?Math.max((Date.now()-startTime)/1000,2):2;
+      const wpm=Math.max(0,Math.round((correct/5)/(sec/60))), cpm=Math.max(0,Math.round(correct/(sec/60))), acc=typed.length?Math.max(0,Math.round((correct/typed.length)*100)):100;
+      document.getElementById('st-wpm').textContent=wpm; document.getElementById('st-cpm').textContent=cpm; document.getElementById('st-acc').textContent=acc+'%';
+      if (typed.length>=targetChars.length) finishSession(wpm, acc);
     }
 
     function startTimer() {
-      startTime = Date.now();
-      const limit = parseInt(document.getElementById('time-select').value, 10);
-      timerInt = setInterval(() => {
-        const sec = Math.floor((Date.now() - startTime) / 1000);
-        if (limit > 0) {
-          const rem = Math.max(0, limit - sec);
-          document.getElementById('st-time').textContent = fmtTime(rem);
-          if (rem === 0) {
-            if (inputEl.value.trim().length < 3) {
-              clearInterval(timerInt);
-              showToast('Time up! Type at least a few words to earn a certificate.');
-              loadLesson();
-              return;
-            }
-            const wpm = parseInt(document.getElementById('st-wpm').textContent, 10);
-            const acc = parseInt(document.getElementById('st-acc').textContent, 10);
-            finishSession(wpm, acc);
-          }
-        } else {
-          document.getElementById('st-time').textContent = fmtTime(sec);
-        }
-      }, 400);
+      startTime=Date.now(); const limit=parseInt(document.getElementById('time-select').value,10);
+      timerInt=setInterval(()=>{
+        const sec=Math.floor((Date.now()-startTime)/1000);
+        if(limit>0){ const rem=Math.max(0,limit-sec); document.getElementById('st-time').textContent=fmtTime(rem); if(rem===0){if(inputEl.value.trim().length<3){clearInterval(timerInt);showToast('Type more words!');loadLesson();return;}finishSession(parseInt(document.getElementById('st-wpm').textContent,10),parseInt(document.getElementById('st-acc').textContent,10));} }
+        else document.getElementById('st-time').textContent=fmtTime(sec);
+      },400);
     }
-
-    function fmtTime(s) {
-      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }
-
-    function updateStats(w, a, e, t) {
-      document.getElementById('st-wpm').textContent = w;
-      document.getElementById('st-acc').textContent = a + '%';
-      document.getElementById('st-err').textContent = e;
-      document.getElementById('st-time').textContent = fmtTime(t);
-    }
+    function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+    function updateStats(w,c,a,t){document.getElementById('st-wpm').textContent=w;document.getElementById('st-cpm').textContent=c;document.getElementById('st-acc').textContent=a+'%';document.getElementById('st-time').textContent=fmtTime(t);}
 
     function finishSession(wpm, acc) {
-      if (finished) return;
-      finished = true;
-      clearInterval(timerInt);
-      lastResult = { wpm: Math.max(1, wpm), acc };
-      recordCompletion(lastResult.wpm);
-      launchConfetti();
-
-      const nm = document.getElementById('learner-name').value.trim() || 'Typing Learner';
-      const goal = document.getElementById('learner-goal').value.trim() || `${curLang.toUpperCase()} Mastery`;
-      document.getElementById('cert-name-edit').value = nm === 'Typing Learner' ? '' : nm;
-      document.getElementById('pv-name').textContent = nm;
-      document.getElementById('pv-stats').textContent = `${lastResult.wpm} WPM • ${lastResult.acc}% Accuracy`;
-      document.getElementById('pv-goal').textContent = `Track: ${goal}`;
+      if (finished) return; finished=true; clearInterval(timerInt); playMech('win');
+      const finalWpm=Math.max(1,wpm), curTask=TASKS.find(x=>x.id===activeTaskId);
+      let taskPassed=false; if(curTask&&finalWpm>=curTask.minWpm&&acc>=curTask.minAcc){saveDoneTask(curTask.id);taskPassed=true;}
+      let bw=finalWpm, ba=acc;
+      try { const prevW=parseInt(localStorage.getItem('trf_best')||'0',10); if(finalWpm>=prevW){localStorage.setItem('trf_best',String(finalWpm));localStorage.setItem('trf_best_acc',String(acc));}else{bw=prevW;ba=parseInt(localStorage.getItem('trf_best_acc')||'100',10);} document.getElementById('best-wpm-badge').textContent=bw; } catch(e){}
+      const rankNum=renderLeaderboard(bw,ba), doneCount=getDoneTasks().length; renderRoadmap(); lastResult={wpm:finalWpm,acc,rank:rankNum};
+      const unlocked=doneCount>=2;
+      document.getElementById('cert-stage').style.display=unlocked?'block':'none';
+      document.getElementById('cert-name-edit').style.display=unlocked?'block':'none';
+      document.getElementById('dl-cert-btn').style.display=unlocked?'inline-flex':'none';
+      const lockMsg=document.getElementById('cert-lock-msg');
+      if(unlocked){ lockMsg.style.display='none'; launchConfetti(); document.getElementById('res-heading').textContent=`🏆 Ranked #${rankNum} Achievement!`; document.getElementById('res-sub').textContent=uiLang==='hi'?`शानदार! ${doneCount}/6 चरण पूरे। रैंक प्रमाणपत्र तैयार है।`:`${doneCount}/6 Tasks completed! Ranked Certificate unlocked.`; }
+      else { lockMsg.style.display='block'; document.getElementById('res-heading').textContent=taskPassed?'✅ Task Completed!':'💪 Keep Practicing!'; document.getElementById('res-sub').textContent=`Speed: ${finalWpm} WPM • Accuracy: ${acc}%`; lockMsg.textContent=uiLang==='hi'?`प्रगति: ${doneCount}/2 चरण पूरे। प्रमाणपत्र हेतु कुल 2 चरण पूरे करें!`:`Progress: ${doneCount}/2 Tasks passed. Complete 2 Tasks to unlock Official Ranked Certificate!`; }
+      const nm=document.getElementById('learner-name').value.trim()||'Typing Learner', goal=document.getElementById('learner-goal').value.trim()||`${curLang.toUpperCase()} Track`;
+      document.getElementById('cert-name-edit').value=nm==='Typing Learner'?'':nm; document.getElementById('pv-name').textContent=nm;
+      document.getElementById('pv-rank-badge').textContent=`RANK #${rankNum} • ${getRankInfo(finalWpm).toUpperCase()}`;
+      document.getElementById('pv-stats').textContent=`${finalWpm} Net WPM • ${acc}% Accuracy`; document.getElementById('pv-goal').textContent=`${goal} • ${doneCount}/6 Tasks`;
       document.getElementById('res-modal').classList.add('open');
     }
-
-    function syncModalName() {
-      const val = document.getElementById('cert-name-edit').value.trim();
-      document.getElementById('pv-name').textContent = val || 'Typing Learner';
-      if (val) {
-        document.getElementById('learner-name').value = val;
-        saveProfile();
-      }
-    }
-
-    function closeResModal() { document.getElementById('res-modal').classList.remove('open'); }
+    function syncModalName(){const v=document.getElementById('cert-name-edit').value.trim();document.getElementById('pv-name').textContent=v||'Typing Learner';if(v){document.getElementById('learner-name').value=v;saveProfile();}}
+    function closeResModal(){document.getElementById('res-modal').classList.remove('open');}
 
     function downloadCert() {
-      const name = document.getElementById('pv-name').textContent.trim() || 'Typing Learner';
-      const goal = document.getElementById('learner-goal').value.trim() || `${curLang.toUpperCase()} (${document.getElementById('level-select').value.toUpperCase()})`;
-      const certId = 'TRF-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
-
-      const c = document.createElement('canvas'); c.width = 1200; c.height = 800;
-      const ctx = c.getContext('2d');
-
-      // Realistic 3D Layered Parchment Gradient
-      const bg = ctx.createLinearGradient(0, 0, 1200, 800);
-      bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#eef2ff');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 800);
-
-      // Outer Indigo + Inner Gold Borders
-      ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(24, 24, 1152, 752);
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.strokeRect(46, 46, 1108, 708);
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('TEXTROFY TYPING ACADEMY  •  HTTPS://TEXTROFY.INFO', 600, 118);
-
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 58px sans-serif';
-      ctx.fillText('Certificate of Achievement', 600, 198);
-
-      ctx.fillStyle = '#64748b'; ctx.font = '26px sans-serif';
-      ctx.fillText('This verified credential is proudly presented to', 600, 275);
-
-      ctx.fillStyle = '#4338ca'; ctx.font = 'bold 56px sans-serif';
-      ctx.fillText(name, 600, 355);
-
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(280, 382); ctx.lineTo(920, 382); ctx.stroke();
-
-      ctx.fillStyle = '#1e293b'; ctx.font = '28px sans-serif';
-      ctx.fillText(`For successfully completing ${goal} assessment`, 600, 442);
-      ctx.fillStyle = '#059669'; ctx.font = 'bold 34px sans-serif';
-      ctx.fillText(`Speed: ${lastResult.wpm} Net WPM   |   Accuracy: ${lastResult.acc}%`, 600, 502);
-
-      // 3D Gold Seal on Canvas
-      const seal = ctx.createRadialGradient(585, 605, 10, 600, 620, 58);
-      seal.addColorStop(0, '#fef08a'); seal.addColorStop(0.6, '#f59e0b'); seal.addColorStop(1, '#b45309');
-      ctx.fillStyle = seal; ctx.beginPath(); ctx.arc(600, 620, 56, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif';
-      ctx.fillText('VERIFIED', 600, 616);
-      ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('TEXTROFY', 600, 638);
-
-      // Left Date & Cert ID | Right Founder Signature
-      ctx.textAlign = 'left'; ctx.fillStyle = '#475569'; ctx.font = '20px sans-serif';
-      ctx.fillText(`Date: ${new Date().toLocaleDateString()}`, 105, 645);
-      ctx.fillText(`Credential ID: ${certId}`, 105, 678);
-
-      ctx.textAlign = 'right'; ctx.fillStyle = '#0f172a'; ctx.font = 'italic bold 30px Georgia, serif';
-      ctx.fillText('Jeetu Maurya', 1095, 642);
-      ctx.font = '19px sans-serif'; ctx.fillStyle = '#64748b';
-      ctx.fillText('Founder, Textrofy.info', 1095, 676);
-
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `Textrofy-Certificate-${name.replace(/\s+/g, '-')}.png`;
-      a.click();
-      showToast('🏆 HD Certificate Downloaded!');
+      const name=document.getElementById('pv-name').textContent.trim()||'Typing Learner', goal=document.getElementById('learner-goal').value.trim()||`${curLang.toUpperCase()} Mastery`;
+      const tier=getRankInfo(lastResult.wpm).toUpperCase(), certId='TRF-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
+      const c=document.createElement('canvas'); c.width=1280; c.height=860; const ctx=c.getContext('2d');
+      const bg=ctx.createLinearGradient(0,0,1280,860); bg.addColorStop(0,'#0f172a'); bg.addColorStop(0.5,'#134e4a'); bg.addColorStop(1,'#0f172a');
+      ctx.fillStyle=bg; ctx.fillRect(0,0,1280,860);
+      ctx.strokeStyle='#f59e0b'; ctx.lineWidth=16; ctx.strokeRect(26,26,1228,808);
+      ctx.strokeStyle='#5eead4'; ctx.lineWidth=3; ctx.strokeRect(48,48,1184,764);
+      ctx.textAlign='center'; ctx.fillStyle='#5eead4'; ctx.font='bold 26px sans-serif'; ctx.fillText('TEXTROFY TYPING ACADEMY  •  HTTPS://TEXTROFY.INFO',640,118);
+      ctx.fillStyle='#fff'; ctx.font='bold 58px sans-serif'; ctx.fillText('Ranked Certificate of Achievement',640,196);
+      ctx.fillStyle='#f59e0b'; ctx.fillRect(420,224,440,44);
+      ctx.fillStyle='#0f172a'; ctx.font='bold 22px sans-serif'; ctx.fillText(`RANK #${lastResult.rank}  •  ${tier}`,640,254);
+      ctx.fillStyle='#cbd5e1'; ctx.font='25px sans-serif'; ctx.fillText('This verified credential is awarded to',640,326);
+      ctx.fillStyle='#fef08a'; ctx.font='bold 56px sans-serif'; ctx.fillText(name,640,400);
+      ctx.fillStyle='#e2e8f0'; ctx.font='27px sans-serif'; ctx.fillText(`For completing ${goal} (${getDoneTasks().length}/6 Mastery Tasks)`,640,470);
+      ctx.fillStyle='#5eead4'; ctx.font='bold 34px sans-serif'; ctx.fillText(`Speed: ${lastResult.wpm} Net WPM   |   Accuracy: ${lastResult.acc}%`,640,530);
+      const seal=ctx.createRadialGradient(625,650,10,640,665,62); seal.addColorStop(0,'#fef08a'); seal.addColorStop(0.6,'#f59e0b'); seal.addColorStop(1,'#92400e');
+      ctx.fillStyle=seal; ctx.beginPath(); ctx.arc(640,665,60,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='bold 20px sans-serif'; ctx.fillText(`RANK #${lastResult.rank}`,640,662); ctx.font='bold 14px sans-serif'; ctx.fillText('TEXTROFY',640,686);
+      ctx.textAlign='left'; ctx.fillStyle='#cbd5e1'; ctx.font='20px sans-serif'; ctx.fillText(`Issued: ${new Date().toLocaleDateString()}`,105,685); ctx.fillText(`ID: ${certId}`,105,718);
+      ctx.textAlign='right'; ctx.fillStyle='#fef08a'; ctx.font='italic bold 32px Georgia, serif'; ctx.fillText('Jeetu Maurya',1175,680);
+      ctx.font='19px sans-serif'; ctx.fillStyle='#cbd5e1'; ctx.fillText('Founder, Textrofy.info',1175,714);
+      const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=`Textrofy-Rank${lastResult.rank}-Certificate.png`; a.click();
     }
+
+    function renderShortcutStep(){const list=SHORTCUTS[document.getElementById('level-select').value],item=list[scIdx%list.length];document.getElementById('sc-task').textContent=`Task (${scIdx+1}/${list.length}): ${item.task}`;document.getElementById('sc-combo').textContent=item.combo;document.getElementById('st-wpm').textContent=scScore*12;const tot=scScore+scErr;document.getElementById('st-acc').textContent=(tot?Math.round((scScore/tot)*100):100)+'%';}
+    function checkShortcut(c,s,a,k){if(curLang!=='shortcuts')return;const list=SHORTCUTS[document.getElementById('level-select').value],item=list[scIdx%list.length];if(c===item.ctrl&&s===item.shift&&a===item.alt&&k.toLowerCase()===item.key){playMech('key');scScore++;scIdx++;showToast('✓ Correct!');modState={ctrl:false,shift:false,alt:false};if(scIdx>=list.length)finishSession(scScore*12,Math.round((scScore/(scScore+scErr))*100));else renderShortcutStep();renderKeyboard('shortcuts');}else{playMech('err');scErr++;renderShortcutStep();}}
+    window.addEventListener('keydown',e=>{if(curLang!=='shortcuts'||document.getElementById('sec-typing').style.display==='none')return;if(['Control','Shift','Alt','Meta'].includes(e.key))return;if(e.ctrlKey||e.altKey){e.preventDefault();checkShortcut(e.ctrlKey,e.shiftKey,e.altKey,e.key);}});
+
+    const KBD_LAYOUTS={english:[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',';'],['z','x','c','v','b','n','m',',','.','⌫'],['Space']],hindi:[['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ'],['क','ख','ग','घ','च','छ','ज','झ','ट','ठ'],['त','थ','द','ध','न','प','फ','ब','भ','म'],['य','र','ल','व','श','ष','स','ह','ा','ि','ी','ु','ू','े','ै','ो','ौ','ं','्','⌫'],['Space']],math:[['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','=','%','^','(',')','⌫'],['{','}','[',']','.',',','$','₹','Space']],shortcuts:[['Ctrl','Shift','Alt','a','b','c','f','h','i'],['n','p','s','t','v','x','y','z']]};
+    function renderKeyboard(lang){const w=document.getElementById('kbd-wrap'),rows=KBD_LAYOUTS[lang]||KBD_LAYOUTS.english;w.innerHTML='';rows.forEach(r=>{const d=document.createElement('div');d.className='kbd-row';r.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key-3d'+(k==='Space'?' space':'')+(['Ctrl','Shift','Alt','⌫'].includes(k)?' wide':'');if((k==='Ctrl'&&modState.ctrl)||(k==='Shift'&&modState.shift)||(k==='Alt'&&modState.alt))b.classList.add('mod-on');b.dataset.key=k;b.textContent=k==='Space'?'SPACEBAR':k.toUpperCase();b.onclick=()=>onVirtualKey(k);d.appendChild(b);});w.appendChild(d);});}
+    function onVirtualKey(k){if(curLang==='shortcuts'){if(k==='Ctrl'){modState.ctrl=!modState.ctrl;renderKeyboard('shortcuts');return;}if(k==='Shift'){modState.shift=!modState.shift;renderKeyboard('shortcuts');return;}if(k==='Alt'){modState.alt=!modState.alt;renderKeyboard('shortcuts');return;}checkShortcut(modState.ctrl,modState.shift,modState.alt,k);return;}if(finished)return;if(k==='⌫'){if(strictMode)return showToast('Strict Mode!');const a=Array.from(inputEl.value);a.pop();inputEl.value=a.join('');}else inputEl.value+=(k==='Space'?' ':k);prevVal=inputEl.value;handleTextInput();}
+    function highlightNextKey(ch){document.querySelectorAll('.key-3d.next').forEach(x=>x.classList.remove('next'));if(!ch)return;const t=ch===' '?'Space':ch.toLowerCase();document.querySelectorAll('.key-3d').forEach(b=>{if(b.dataset.key.toLowerCase()===t)b.classList.add('next');});const f=FINGER_MAP[ch.toLowerCase()];document.getElementById('finger-hint').textContent=f?`👆 Next: "${ch===' '?'SPACE':ch}" → ${f}`:`👆 Next: "${ch}"`;}
+    function toggleKeyboard(){kbdVisible=!kbdVisible;document.getElementById('kbd-wrap').style.display=kbdVisible?'block':'none';document.getElementById('kbd-toggle-btn').textContent=kbdVisible?'Hide 3D Keyboard':'Show 3D Keyboard';}
 
     /* ==========================================================
-       5. SHORTCUTS & 3D INTERACTIVE KEYBOARD
+       4. STUDIO 2: SMART TEXT STUDIO + READ ALOUD + FONTS
        ========================================================== */
-    function renderShortcutStep() {
-      const lvl = document.getElementById('level-select').value;
-      const list = SHORTCUTS[lvl];
-      const item = list[scIdx % list.length];
-      document.getElementById('sc-task').textContent = `Task (${scIdx + 1}/${list.length}): ${item.task}`;
-      document.getElementById('sc-combo').textContent = item.combo;
-      document.getElementById('st-wpm').textContent = scScore * 12;
-      document.getElementById('st-err').textContent = scErr;
-      const tot = scScore + scErr;
-      document.getElementById('st-acc').textContent = (tot ? Math.round((scScore / tot) * 100) : 100) + '%';
-    }
+    function openStudioTool(name,btn){['cleaner','fonts','diff','card'].forEach(t=>document.getElementById('tool-'+t).style.display=t===name?'block':'none');document.querySelectorAll('#sec-studio .pill-3d').forEach(p=>p.classList.remove('active'));if(btn)btn.classList.add('active');if(name==='card')drawQuoteCard();if(name==='fonts')renderFancyFonts();}
+    function analyzeText(){const v=document.getElementById('studio-text').value,w=v.trim()?v.trim().split(/\s+/).length:0;document.getElementById('tx-words').textContent=w;document.getElementById('tx-chars').textContent=v.length;document.getElementById('tx-read').textContent=Math.ceil(w/3.5)+'s';document.getElementById('tx-speak').textContent=Math.ceil(w/2.2)+'s';}
+    function findReplaceAll(){const f=document.getElementById('fr-find').value,r=document.getElementById('fr-rep').value;if(!f)return showToast('Enter word!');const e=document.getElementById('studio-text');e.value=e.value.split(f).join(r);analyzeText();showToast('Replaced All!');}
+    function cleanAiMarkdown(){const e=document.getElementById('studio-text');e.value=e.value.replace(/\*\*|__|~~|`/g,'').replace(/^#+\s*/gm,'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();analyzeText();showToast('✨ Cleaned!');}
+    function fixExtraSpaces(){const e=document.getElementById('studio-text');e.value=e.value.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();analyzeText();showToast('Spaces Fixed!');}
+    function removeDupLines(){const e=document.getElementById('studio-text');e.value=[...new Set(e.value.split('\n'))].join('\n');analyzeText();showToast('Duplicates Removed!');}
+    function sortLines(){const e=document.getElementById('studio-text');e.value=e.value.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n');analyzeText();}
+    function changeCase(t){const e=document.getElementById('studio-text');e.value=t==='upper'?e.value.toUpperCase():e.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());analyzeText();}
+    function makeUrlSlug(){const e=document.getElementById('studio-text');e.value=e.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');analyzeText();showToast('URL Slug Ready!');}
+    function copyStudioText(){navigator.clipboard.writeText(document.getElementById('studio-text').value).then(()=>showToast('📋 Copied!'));}
+    function downloadStudioTxt(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('studio-text').value],{type:'text/plain'}));a.download='Textrofy-Clean.txt';a.click();}
 
-    function checkShortcut(ctrl, shift, alt, key) {
-      if (curLang !== 'shortcuts') return;
-      const lvl = document.getElementById('level-select').value;
-      const list = SHORTCUTS[lvl];
-      const item = list[scIdx % list.length];
-      if (ctrl === item.ctrl && shift === item.shift && alt === item.alt && key.toLowerCase() === item.key) {
-        beep(true); scScore++; scIdx++;
-        showToast('✓ Correct Shortcut!');
-        modState = { ctrl: false, shift: false, alt: false };
-        if (scIdx >= list.length) {
-          const acc = Math.round((scScore / (scScore + scErr)) * 100);
-          finishSession(scScore * 12, acc);
-        } else {
-          renderShortcutStep();
-        }
-        renderKeyboard('shortcuts');
-      } else {
-        beep(false); scErr++; renderShortcutStep();
-      }
-    }
+    let recog=null,listening=false;
+    function toggleVoiceDictation(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return showToast('Works in Chrome/Edge.');if(listening&&recog){recog.stop();return;}recog=new SR();recog.lang=document.getElementById('voice-lang').value;recog.continuous=true;recog.onstart=()=>{listening=true;document.getElementById('voice-btn').textContent='⏹ Stop...';};recog.onend=()=>{listening=false;document.getElementById('voice-btn').innerHTML='🎤 <span data-i18n="btnVoice">Voice Type</span>';};recog.onresult=e=>{const txt=Array.from(e.results).slice(-1)[0][0].transcript;const b=document.getElementById('studio-text');b.value=(b.value?b.value+' ':'')+txt;analyzeText();};recog.start();}
+    function readAloudText(){if(!('speechSynthesis' in window))return showToast('Not supported');window.speechSynthesis.cancel();const txt=document.getElementById('studio-text').value.trim();if(!txt)return showToast('Enter text to listen!');const u=new SpeechSynthesisUtterance(txt);u.lang=document.getElementById('voice-lang').value;window.speechSynthesis.speak(u);showToast('🔊 Reading Aloud...');}
 
-    window.addEventListener('keydown', e => {
-      if (curLang !== 'shortcuts' || document.getElementById('ws-typing').style.display === 'none') return;
-      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
-      if (e.ctrlKey || e.altKey) {
-        e.preventDefault();
-        checkShortcut(e.ctrlKey, e.shiftKey, e.altKey, e.key);
-      }
-    });
+    function mapUnicode(s,u,l){return Array.from(s).map(ch=>{const c=ch.charCodeAt(0);if(c>=65&&c<=90)return String.fromCodePoint(u+c-65);if(c>=97&&c<=122)return String.fromCodePoint(l+c-97);return ch;}).join('');}
+    function renderFancyFonts(){const txt=document.getElementById('font-in').value||'Textrofy';const st=[{n:'Bold Serif',v:mapUnicode(txt,0x1D400,0x1D41A)},{n:'Bold Sans',v:mapUnicode(txt,0x1D5D4,0x1D5EE)},{n:'Italic',v:mapUnicode(txt,0x1D608,0x1D622)},{n:'Monospace',v:mapUnicode(txt,0x1D670,0x1D68A)},{n:'Circled',v:mapUnicode(txt,0x24B6,0x24D0)}];document.getElementById('font-list').innerHTML=st.map(s=>`<div class="style-out-row"><div style="min-width:0;overflow:hidden;"><div style="font-size:0.7rem;color:var(--light);font-weight:700;">${s.n}</div><div style="font-size:1rem;word-break:break-word;">${s.v}</div></div><button class="btn-3d blue" onclick="navigator.clipboard.writeText('${s.v.replace(/'/g,"\\'")}');showToast('Copied!')">Copy</button></div>`).join('');}
 
-    const KBD_LAYOUTS = {
-      english: [['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',';'],['z','x','c','v','b','n','m',',','.','⌫'],['Space']],
-      hindi: [['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ'],['क','ख','ग','घ','च','छ','ज','झ','ट','ठ'],['त','थ','द','ध','न','प','फ','ब','भ','म'],['य','र','ल','व','श','ष','स','ह','ा','ि','ी','ु','ू','े','ै','ो','ौ','ं','्','⌫'],['Space']],
-      math: [['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','=','%','^','(',')','⌫'],['{','}','[',']','.',',','$','₹','Space']],
-      shortcuts: [['Ctrl','Shift','Alt','a','b','c','f','h','i'],['n','p','s','t','v','x','y','z']]
-    };
+    function runDiff(){const a=document.getElementById('diff-a').value.split(/\s+/),b=document.getElementById('diff-b').value.split(/\s+/),out=document.getElementById('diff-out');out.style.display='block';let h='';for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i]===b[i])h+=(a[i]||'')+' ';else{if(a[i])h+=`<span style="background:#fee2e2;color:#b91c1c;text-decoration:line-through;padding:1px 4px;border-radius:4px;">${a[i]}</span> `;if(b[i])h+=`<span style="background:#dcfce7;color:#15803d;padding:1px 4px;border-radius:4px;">${b[i]}</span> `;}}out.innerHTML=h||'Identical!';}
 
-    function renderKeyboard(lang) {
-      const wrap = document.getElementById('kbd-wrap');
-      const rows = KBD_LAYOUTS[lang] || KBD_LAYOUTS.english;
-      wrap.innerHTML = '';
-      rows.forEach(row => {
-        const rDiv = document.createElement('div'); rDiv.className = 'kbd-row';
-        row.forEach(k => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'key-3d' + (k === 'Space' ? ' space' : '') + (['Ctrl','Shift','Alt','⌫'].includes(k) ? ' wide' : '');
-          if ((k === 'Ctrl' && modState.ctrl) || (k === 'Shift' && modState.shift) || (k === 'Alt' && modState.alt)) btn.classList.add('mod-on');
-          btn.dataset.key = k;
-          btn.textContent = k === 'Space' ? 'SPACEBAR' : k.toUpperCase();
-          btn.onclick = () => onVirtualKey(k);
-          rDiv.appendChild(btn);
-        });
-        wrap.appendChild(rDiv);
-      });
-    }
-
-    function onVirtualKey(k) {
-      if (curLang === 'shortcuts') {
-        if (k === 'Ctrl') { modState.ctrl = !modState.ctrl; renderKeyboard('shortcuts'); return; }
-        if (k === 'Shift') { modState.shift = !modState.shift; renderKeyboard('shortcuts'); return; }
-        if (k === 'Alt') { modState.alt = !modState.alt; renderKeyboard('shortcuts'); return; }
-        checkShortcut(modState.ctrl, modState.shift, modState.alt, k);
-        return;
-      }
-      if (finished) return;
-      if (k === '⌫') { const a = Array.from(inputEl.value); a.pop(); inputEl.value = a.join(''); }
-      else { inputEl.value += (k === 'Space' ? ' ' : k); }
-      handleTextInput();
-    }
-
-    function highlightNextKey(ch) {
-      document.querySelectorAll('.key-3d.next').forEach(x => x.classList.remove('next'));
-      if (!ch) return;
-      const target = ch === ' ' ? 'Space' : ch.toLowerCase();
-      document.querySelectorAll('.key-3d').forEach(btn => {
-        if (btn.dataset.key.toLowerCase() === target) btn.classList.add('next');
-      });
-      const finger = FINGER_MAP[ch.toLowerCase()];
-      document.getElementById('finger-hint').textContent = finger
-        ? `👆 Next: "${ch === ' ' ? 'SPACE' : ch}" → Use ${finger}`
-        : `👆 Next Character: "${ch}"`;
-    }
-
-    function toggleKeyboard() {
-      kbdVisible = !kbdVisible;
-      document.getElementById('kbd-wrap').style.display = kbdVisible ? 'block' : 'none';
-      document.getElementById('kbd-toggle-btn').textContent = kbdVisible ? 'Hide 3D Keyboard' : 'Show 3D Keyboard';
-    }
+    function drawQuoteCard(){const c=document.getElementById('qc-canvas'),ctx=c.getContext('2d'),txt=(document.getElementById('qc-text').value||'Quote').trim(),auth=document.getElementById('qc-author').value,bgMap={teal:['#0f766e','#0d9488','#fff','#ccfbf1','rgba(0,0,0,0.22)'],light:['#fff','#f0fdfa','#0f172a','#0d9488','rgba(13,148,136,0.1)'],blue:['#1d4ed8','#0ea5e9','#fff','#dbeafe','rgba(0,0,0,0.2)'],slate:['#0f172a','#1e293b','#f8fafc','#5eead4','rgba(255,255,255,0.08)']}[document.getElementById('qc-theme').value],g=ctx.createLinearGradient(0,0,800,520);g.addColorStop(0,bgMap[0]);g.addColorStop(1,bgMap[1]);ctx.fillStyle=g;ctx.fillRect(0,0,800,520);const fs=txt.length>220?22:txt.length>120?27:33;ctx.fillStyle=bgMap[2];ctx.font=`bold ${fs}px sans-serif`;const words=txt.split(/\s+/);let line='',y=78;for(let i=0;i<words.length;i++){const test=line+words[i]+' ';if(ctx.measureText(test).width>670){if(y>395){ctx.fillText(line.trim()+'...',65,y);line='';break;}ctx.fillText(line.trim(),65,y);line=words[i]+' ';y+=fs+13;}else line=test;}if(line.trim()&&y<=405)ctx.fillText(line.trim(),65,y);ctx.fillStyle=bgMap[4];ctx.fillRect(0,435,800,85);ctx.fillStyle=bgMap[3];ctx.font='bold 22px sans-serif';ctx.fillText(auth,65,486);}
+    function downloadQuoteCard(){const a=document.createElement('a');a.href=document.getElementById('qc-canvas').toDataURL('image/png');a.download='Textrofy-Quote.png';a.click();}
 
     /* ==========================================================
-       6. WORKSPACE 2: SMART TEXT STUDIO + VOICE DICTATION
+       5. STUDIO 3: IMAGE COMPRESSOR, SCANNER, PDF & METADATA CLEANER
        ========================================================== */
-    function openStudioTool(name, btn) {
-      ['cleaner','diff','card'].forEach(t => document.getElementById('tool-' + t).style.display = t === name ? 'block' : 'none');
-      document.querySelectorAll('#ws-studio .pill-3d').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (name === 'card') drawQuoteCard();
+    let origImgObj=null, origFileBytes=0, origFileName='image', outBlob=null;
+    function fmtBytes(b){return b>=1048576?(b/1048576).toFixed(2)+' MB':(b/1024).toFixed(1)+' KB';}
+    function setQuickTarget(v,u){document.getElementById('img-target-val').value=v;document.getElementById('img-target-unit').value=u;processImage();}
+
+    function handleImgUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      origFileBytes = f.size; origFileName = f.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('img-alt-in').value = origFileName.replace(/[-_]+/g, ' ');
+      document.getElementById('img-orig-info').textContent = `Loaded: ${f.name} (${fmtBytes(f.size)})`;
+      document.getElementById('img-sz-orig').textContent = fmtBytes(f.size);
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => { origImgObj = img; document.getElementById('img-workspace').style.display='grid'; updateAltSnippet(); processImage(); }; img.src = ev.target.result; };
+      r.readAsDataURL(f);
     }
 
-    function analyzeText() {
-      const val = document.getElementById('studio-text').value;
-      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-      document.getElementById('tx-words').textContent = words;
-      document.getElementById('tx-chars').textContent = val.length;
-      document.getElementById('tx-read').textContent = Math.ceil(words / 3.5) + 's';
-      document.getElementById('tx-speak').textContent = Math.ceil(words / 2.2) + 's';
+    function renderToCanvas(w, h, addGrain) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d');
+      if (document.getElementById('img-format').value === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+      const flt = document.getElementById('img-filter').value;
+      if (flt && flt !== 'none') ctx.filter = flt;
+      ctx.drawImage(origImgObj, 0, 0, w, h);
+      ctx.filter = 'none';
+      if (addGrain) {
+        const d = ctx.getImageData(0,0,w,h);
+        for (let i=0;i<d.data.length;i+=4){const n=(Math.random()-0.5)*8;d.data[i]=Math.min(255,Math.max(0,d.data[i]+n));d.data[i+1]=Math.min(255,Math.max(0,d.data[i+1]+n));d.data[i+2]=Math.min(255,Math.max(0,d.data[i+2]+n));}
+        ctx.putImageData(d,0,0);
+      }
+      return c;
     }
-    function cleanAiMarkdown() {
-      const el = document.getElementById('studio-text');
-      el.value = el.value.replace(/\*\*|__|~~|`/g, '').replace(/^#+\s*/gm, '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
-      analyzeText(); showToast('✨ AI Formatting Cleaned!');
-    }
-    function fixExtraSpaces() {
-      const el = document.getElementById('studio-text');
-      el.value = el.value.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-      analyzeText(); showToast('Spaces Fixed!');
-    }
-    function removeDupLines() {
-      const el = document.getElementById('studio-text');
-      el.value = [...new Set(el.value.split('\n'))].join('\n');
-      analyzeText(); showToast('Duplicates Removed!');
-    }
-    function sortLines() {
-      const el = document.getElementById('studio-text');
-      el.value = el.value.split('\n').sort((a,b) => a.localeCompare(b)).join('\n');
-      analyzeText(); showToast('Sorted A–Z!');
-    }
-    function changeCase(t) {
-      const el = document.getElementById('studio-text');
-      el.value = t === 'upper' ? el.value.toUpperCase() : el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-      analyzeText();
-    }
-    function copyStudioText() {
-      navigator.clipboard.writeText(document.getElementById('studio-text').value).then(() => showToast('📋 Copied!'));
-    }
-    function downloadStudioTxt() {
-      const blob = new Blob([document.getElementById('studio-text').value], { type: 'text/plain' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Textrofy-Clean.txt'; a.click();
-    }
+    function canvasToBlobAsync(c,m,q){return new Promise(res=>c.toBlob(b=>res(b),m,q));}
 
-    let recog = null, listening = false;
-    function toggleVoiceDictation() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Voice typing is supported in Chrome / Edge browsers.');
-      if (listening && recog) { recog.stop(); return; }
-      recog = new SR();
-      recog.lang = document.getElementById('voice-lang').value;
-      recog.continuous = true;
-      recog.interimResults = false;
-      recog.onstart = () => { listening = true; document.getElementById('voice-btn').textContent = '⏹ Stop Listening...'; };
-      recog.onend = () => { listening = false; document.getElementById('voice-btn').textContent = '🎤 Voice Type (EN/HI)'; };
-      recog.onresult = e => {
-        const txt = Array.from(e.results).slice(-1)[0][0].transcript;
-        const box = document.getElementById('studio-text');
-        box.value = (box.value ? box.value + ' ' : '') + txt;
-        analyzeText();
-      };
-      recog.start();
-    }
-
-    function runDiff() {
-      const a = document.getElementById('diff-a').value.split(/\s+/);
-      const b = document.getElementById('diff-b').value.split(/\s+/);
-      const out = document.getElementById('diff-out');
-      out.style.display = 'block';
-      let html = '';
-      for (let i = 0; i < Math.max(a.length, b.length); i++) {
-        if (a[i] === b[i]) html += (a[i] || '') + ' ';
+    async function processImage() {
+      if (!origImgObj) return;
+      const targetBytes = (parseFloat(document.getElementById('img-target-val').value)||100) * (document.getElementById('img-target-unit').value==='MB'?1048576:1024);
+      const mime = document.getElementById('img-format').value, maxW = parseInt(document.getElementById('img-maxw').value,10);
+      const addGrain = document.getElementById('img-clean-ai').checked && document.getElementById('img-natural-grain').checked;
+      let w = origImgObj.width, h = origImgObj.height;
+      if (maxW > 0 && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+      let bestBlob = null;
+      for (let s = 0; s < 6; s++) {
+        const c = renderToCanvas(w, h, addGrain);
+        if (mime === 'image/png') { bestBlob = await canvasToBlobAsync(c, mime, 1); if (bestBlob.size <= targetBytes) break; }
         else {
-          if (a[i]) html += `<span style="background:#fee2e2;color:#b91c1c;text-decoration:line-through;padding:1px 4px;border-radius:4px;">${a[i]}</span> `;
-          if (b[i]) html += `<span style="background:#dcfce7;color:#15803d;padding:1px 4px;border-radius:4px;">${b[i]}</span> `;
+          let lo=0.1, hi=0.96, fit=null;
+          for (let it=0; it<7; it++) { const mid=(lo+hi)/2, b=await canvasToBlobAsync(c,mime,mid); if(b.size<=targetBytes){fit=b;lo=mid;}else hi=mid; }
+          if (fit) { bestBlob = fit; break; }
+          bestBlob = await canvasToBlobAsync(c, mime, 0.12);
         }
+        if (w <= 200) break; w = Math.round(w * 0.78); h = Math.round(h * 0.78);
       }
-      out.innerHTML = html || 'Both drafts match!';
+      outBlob = bestBlob;
+      const r = new FileReader(); r.onload = ev => { document.getElementById('img-preview-el').src = ev.target.result; }; r.readAsDataURL(outBlob);
+      document.getElementById('img-sz-new').textContent = fmtBytes(outBlob.size);
+      document.getElementById('img-saved').textContent = Math.max(0, Math.round((1 - outBlob.size / origFileBytes) * 100)) + '% saved';
+      updateAltSnippet();
     }
 
-    function drawQuoteCard() {
-      const c = document.getElementById('qc-canvas'), ctx = c.getContext('2d');
-      const txt = document.getElementById('qc-text').value || 'Your Quote Here';
-      const auth = document.getElementById('qc-author').value;
-      const th = document.getElementById('qc-theme').value;
-      const bgMap = {
-        light: ['#ffffff', '#e0e7ff', '#0f172a', '#4f46e5'],
-        indigo: ['#4f46e5', '#0ea5e9', '#ffffff', '#e0e7ff'],
-        sunset: ['#fff1f2', '#fef3c7', '#1e293b', '#e11d48'],
-        slate: ['#0f172a', '#1e293b', '#f8fafc', '#38bdf8']
-      }[th];
-      const grad = ctx.createLinearGradient(0, 0, 800, 500);
-      grad.addColorStop(0, bgMap[0]); grad.addColorStop(1, bgMap[1]);
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 500);
-      ctx.fillStyle = bgMap[2]; ctx.font = 'bold 34px sans-serif';
-      const words = txt.split(' '); let line = '', y = 160;
-      words.forEach(w => {
-        const test = line + w + ' ';
-        if (ctx.measureText(test).width > 660) { ctx.fillText(line, 70, y); line = w + ' '; y += 48; }
-        else line = test;
-      });
-      ctx.fillText(line, 70, y);
-      ctx.fillStyle = bgMap[3]; ctx.font = 'bold 24px sans-serif';
-      ctx.fillText(auth, 70, 430);
-    }
-    function downloadQuoteCard() {
-      const a = document.createElement('a');
-      a.href = document.getElementById('qc-canvas').toDataURL('image/png');
-      a.download = 'Textrofy-Quote-Card.png'; a.click(); showToast('🖼 Card Saved!');
-    }
+    function getCleanSeoName(){const a=document.getElementById('img-alt-in').value.trim();return(a?a.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):'textrofy-img')||'textrofy-img';}
+    function updateAltSnippet(){const alt=document.getElementById('img-alt-in').value.trim()||'image',ext=document.getElementById('img-format').value==='image/png'?'png':document.getElementById('img-format').value==='image/webp'?'webp':'jpg';document.getElementById('img-html-tag').value=`<img src="${getCleanSeoName()}.${ext}" alt="${alt}" />`;}
+    function copyAltTag(){navigator.clipboard.writeText(document.getElementById('img-html-tag').value).then(()=>showToast('Alt Tag Copied!'));}
+    function downloadProcessedImg(){if(!outBlob)return;const ext=document.getElementById('img-format').value==='image/png'?'png':document.getElementById('img-format').value==='image/webp'?'webp':'jpg';const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=`${getCleanSeoName()}.${ext}`;a.click();showToast('⬇ Image Saved!');}
+    function downloadImgAsPdf(){if(!origImgObj)return;const w=origImgObj.width>1600?1600:origImgObj.width,h=origImgObj.width>1600?Math.round(origImgObj.height*(1600/origImgObj.width)):origImgObj.height;const c=renderToCanvas(w,h,false),jpg=c.toDataURL('image/jpeg',0.9);if(window.jspdf&&window.jspdf.jsPDF){const{jsPDF}=window.jspdf,pdf=new jsPDF({orientation:c.width>c.height?'l':'p',unit:'px',format:[c.width,c.height]});pdf.addImage(jpg,'JPEG',0,0,c.width,c.height);pdf.save(getCleanSeoName()+'.pdf');showToast('📄 PDF Downloaded!');}else showToast('PDF library needs internet.');}
+
+    /* ==========================================================
+       6. STUDIO 4: DAILY TOOLS (QR CODE, PASSWORD, AGE & % CALC)
+       ========================================================== */
+    function openDailyTool(n,btn){['qr','pass','calc'].forEach(t=>document.getElementById('dt-'+t).style.display=t===n?'block':'none');document.querySelectorAll('#sec-tools .pill-3d').forEach(p=>p.classList.remove('active'));if(btn)btn.classList.add('active');if(n==='qr')makeQr();if(n==='pass')genPassword();}
+    function makeQr(){if(typeof QRious==='undefined')return;new QRious({element:document.getElementById('qr-canvas'),value:document.getElementById('qr-in').value||'https://textrofy.info',size:210,foreground:document.getElementById('qr-color').value,background:'#ffffff'});}
+    function downloadQr(){const a=document.createElement('a');a.href=document.getElementById('qr-canvas').toDataURL('image/png');a.download='Textrofy-QR.png';a.click();showToast('📱 QR Downloaded!');}
+    function genPassword(){const len=parseInt(document.getElementById('pw-len').value,10);let ch='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';if(document.getElementById('pw-num').checked)ch+='0123456789';if(document.getElementById('pw-sym').checked)ch+='!@#$%^&*_-+=?';let out='';for(let i=0;i<len;i++)out+=ch[Math.floor(Math.random()*ch.length)];document.getElementById('pw-out').value=out;}
+    function calcAge(){const d=new Date(document.getElementById('dob-in').value),n=new Date();if(isNaN(d))return;let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),da=n.getDate()-d.getDate();if(da<0){m--;da+=30;}if(m<0){y--;m+=12;}document.getElementById('age-out').textContent=`${y} Years, ${m} Months, ${da} Days`;}
+    function calcPct(){const a=parseFloat(document.getElementById('pct-amt').value)||0,r=parseFloat(document.getElementById('pct-rate').value)||0,val=(a*r)/100;document.getElementById('pct-out').textContent=`${r}% = ₹${val.toFixed(2)} | After Discount: ₹${(a-val).toFixed(2)}`;}
 
     document.getElementById('yr').textContent = new Date().getFullYear();
     loadProfile();
+    applyUiLang();
     loadLesson();
   </script>
 </body>
